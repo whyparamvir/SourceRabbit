@@ -84,7 +84,7 @@ The samples need no key and no setup.
 Language models read well, but they can be talked into a number and their reasoning is hard to audit. So in a claim check **the model only reads. Code decides.**
 
 ```mermaid
-flowchart LR
+flowchart TD
     D[Documents] -->|AI reads each one separately| R[Typed readings<br/>place, quantity, period, unit]
     H[Headline] -->|AI translates| C[Typed claim<br/>who, what, direction, size]
     R --> V{Digits found in<br/>the document?}
