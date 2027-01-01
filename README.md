@@ -292,5 +292,5 @@ None of these are ours.
 11. [Firecrawl](https://www.firecrawl.dev) for web pages, [Mistral](https://mistral.ai) for reading, [Render](https://render.com) for hosting.
 12. [FastAPI](https://fastapi.tiangolo.com), [Pydantic](https://docs.pydantic.dev), [Uvicorn](https://www.uvicorn.org) and [HTTPX](https://www.python-httpx.org) for the server and its tests.
 13. **Archivo** by The Archivo Project Authors and **Reenie Beanie** by James Grieshaber, both under the SIL Open Font License. See [FONTS.md](FONTS.md).
-14. Demo video: narration by [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0) through [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) (MIT), run locally. The music was composed and synthesised in code for this project, with no samples.
+14. Demo video: the animation is drawn in code around real captures of the app. The music was composed and synthesised in code for this project, with no samples.
 
