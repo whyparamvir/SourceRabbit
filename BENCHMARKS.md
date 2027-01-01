@@ -43,7 +43,7 @@ The 92.2% is the live run. Replaying the saved answers gives 91.0%, because Clau
 
 Of the 15 Mistral Small errors, 10 fell back to "not proven yet". At least three turn on wording such as "across every site", which a reader could fairly take either way.
 
-Changes after freezing, all before any test score existed: one corrected audit prompt, one guard for emissions in tables, and one crash fix for a reading without a site. See `bench/FROZEN.txt`.
+Changes after freezing, all before any test score existed: one corrected audit prompt, one guard for emissions in tables, and one crash fix for a reading without a site. See `bench/FROZEN.txt`. Later, place names such as "East mill" and "East" were merged when no document lists the sites. Replaying every saved answer changed none of the 768 Mistral or 167 Claude Haiku predictions.
 
 ## TSVer
 

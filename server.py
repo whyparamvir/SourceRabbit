@@ -325,7 +325,10 @@ def _investigate(packet):
     ours = all(stored(d) for d in docs)
     known = ours and packet.headline in {h for s in SAMPLES.values() for h in [s["headline"], *s["try"]]}
     claim = pipeline.read_claim(packet.headline, resolved["sites"], MODEL if known else LIVE_MODEL, DEMO_CACHE if known else None)
-    return report.build(packet.headline, claim, resolved, report.name_things(docs, MODEL if ours else LIVE_MODEL, DEMO_CACHE if ours else None))
+    things = report.name_things(docs, MODEL if ours else LIVE_MODEL, DEMO_CACHE if ours else None)
+    out = report.build(packet.headline, claim, resolved, things)
+    out["stress"] = report.stress(claim, records, resolved["titles"], things, resolved.get("confirmed", False))
+    return out
 
 
 async def _body(request, limit):

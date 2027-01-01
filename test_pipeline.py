@@ -238,5 +238,33 @@ class Confirm(unittest.TestCase):
         self.assertEqual(done["status"], "contradicted"); self.assertIn("both bakeries", done["sentence"])
 
 
+class Stress(unittest.TestCase):
+    """Leave one source out, on the saved example."""
+    def run_case(self, headline, stage):
+        from cases import SAMPLES
+        docs = [{k: d[k] for k in ("id", "title", "text")} for d in SAMPLES["riverloom"]["docs"] if (d["at"] or "") <= stage]
+        with mock.patch.object(llm, "request", side_effect=AssertionError("network")):
+            return server._investigate(server.Packet(headline=headline, docs=docs, consent=True))["stress"]
+
+    def test_repeats_carry_no_weight_and_the_correction_does(self):
+        x = self.run_case("Riverloom cut water use by 40% across its factories", "08:59")
+        rests = {d["title"]: d for d in x["rests"]}
+        self.assertEqual(rests["West correction"]["range"], [-20.0, -20.0])
+        self.assertEqual(rests["East meter log"]["status"], "unknown")
+        for story in ("Press release", "Daily Gazette", "Valley Post", "East pilot brief", "University letter"):
+            self.assertIn(story, x["spare"])
+        self.assertGreaterEqual(x["together"], 7)
+
+    def test_one_site_does_not_depend_on_the_register(self):
+        x = self.run_case("East mill used 40% less water per metre of cloth", "08:59")
+        self.assertEqual({d["title"] for d in x["rests"]}, {"East meter log", "East production ledger"})
+
+
+class Names(unittest.TestCase):
+    def test_one_place_under_two_names(self):
+        self.assertEqual(pipeline.merge_names(["East mill", "East", "West mill"]), ["East", "West mill"])
+        self.assertEqual(pipeline.merge_names(["North East mill", "East mill"]), ["North East mill", "East mill"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -155,7 +155,7 @@ def build(headline, claim, resolved, things):
             text = (text + ". " if text else "") + out["why"].split("limits, ")[-1].rstrip(".")
         if result["status"] == "unknown":
             text = (text + ". " if text else "") + f"Whether {what(claim['metric'])} changed as claimed for {who(claim['scope'])} is not yet known"
-        out["sentence"] = text[:1].upper() + text[1:] + "." if text else ""
+        out["sentence"] = re.sub(r"(^|\. )([a-z])", lambda m: m[1] + m[2].upper(), text) + "." if text else ""
     if claim["valid"] and resolved.get("records"):
         out["lineage"] = lineage(resolved["records"], resolved.get("titles", {}))
         for g in out["lineage"]["origins"]:  # the measured fact behind a shared origin, when the numbers match
@@ -187,3 +187,30 @@ def build(headline, claim, resolved, things):
     out["reading"] = dict(who=who(claim["scope"]), what=what(claim["metric"])) if claim["valid"] else None
     out["readings"] = sorted(rows, key=lambda r: (r["site"], r["kind"], r["period"], bool(r["retired"])))
     return out
+
+
+def stress(claim, records, titles, things, confirmed=False):
+    """Take away one document at a time and decide again. Shows which sources the answer rests on. Code only."""
+    from pipeline import match_site, resolve
+    if not claim.get("valid") or len(records) < 2:
+        return None
+
+    def answer(kept):
+        found = resolve(kept)
+        if confirmed:
+            found["complete"] = True
+        found = {**found, "records": kept, "titles": titles}
+        scope = claim["scope"]  # without the register a site may be listed under its longer name
+        r = build("", claim if scope in ("all", "each") else {**claim, "scope": match_site(scope, found["sites"]) or scope}, found, things)
+        return r["status"], tuple((x["low"], x["high"]) for x in (r.get("range") or {}).get("rows", []))
+    status, span = answer(records)
+    rests, spare = [], []
+    for d in records:
+        after, moved = answer([r for r in records if r is not d])
+        if after != status or (status != "unknown" and claim["scope"] != "each" and moved != span):
+            rests.append(dict(id=d["id"], title=titles.get(d["id"], d["id"]), status=after, range=list(moved[0]) if len(moved) == 1 and after != "unknown" else None))
+        else:
+            spare.append(d["id"])
+    repeats = [d for d in records if d["role"] != "measurement" and d["id"] in spare]
+    gone = answer([d for d in records if d not in repeats]) if repeats else (status, span)
+    return dict(status=status, rests=rests, spare=[titles.get(i, i) for i in spare], together=len(repeats) if gone == (status, span) else 0)

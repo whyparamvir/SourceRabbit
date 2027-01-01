@@ -134,11 +134,21 @@ def site_names(listed):
     return names
 
 
+SITE_WORD = r"(?:mill|plant|factory|site|depot|route|bakery|brewery|hospital|farm|laundry|greenhouse|warehouse|office|store|school|station|data cent(?:re|er))"
+
+
+def merge_names(names):
+    """No register to go by: "East mill" and "East" are one place. "North East" and "East" are not."""
+    names = list(dict.fromkeys(re.sub(r"\s+", " ", str(n)).strip(" .") for n in names))
+    bare = lambda n: re.sub(rf"^{SITE_WORD}\s+|\s+{SITE_WORD}$", "", n, flags=re.I).lower()
+    return list({bare(n): min((m for m in names if bare(m) == bare(n)), key=len) for n in names}.values())
+
+
 def resolve(records):
     """Typed documents to possible values per cell. Counts measurements, never repetitions."""
     listed = [r["sites"] for r in records if r["sites"]]
     complete = len({frozenset(n.lower() for n in site_names(x)) for x in listed}) == 1
-    sites = list(dict.fromkeys(site_names(listed[0]) if listed else [x["site"] for r in records if r["role"] == "measurement" for x in r["readings"]]))
+    sites = list(dict.fromkeys(site_names(listed[0]) if listed else merge_names(x["site"] for r in records if r["role"] == "measurement" for x in r["readings"])))
     by_id = {r["id"]: r for r in records}
     entries, notes = [], []
     for r in records:

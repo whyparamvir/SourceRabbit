@@ -23,3 +23,6 @@ Haiku comparison, fixed before any score: ours, cot, pot on packets [::5] of the
 Fri Jan  1 12:16:15 UTC 2027
 after all scoring: CSV figures accepted, empty evidence gives no sentence. No reading in the Haiku test sample changed.
 471dbfb800543fd2a50dd624145815b4768ae17fd929200cd51e09f741e9d0f1 *pipeline.py
+Fri Jan  1 13:01:28 UTC 2027
+after all scoring: "East mill" and "East" count as one place when no document lists the sites. Replaying all saved test answers changed 0 of 768 Mistral and 0 of 167 Haiku predictions.
+b6352b660b39a5045063e5ec509a0b7bc9278d342819027985a8bb74c66ebe46 *pipeline.py

@@ -30,7 +30,7 @@ def main():
                 assert page.inner_text(".verdict b") == want, stage
             assert "fell 5%, from 20,000 to 19,000" in page.inner_text(".say p")
             assert page.locator(".trail li").count() == 5
-            body = page.inner_text("#result"); assert "A figure was corrected" in body and "What the University letter proves" in body; shot("final")
+            body = page.inner_text("#result"); assert "A figure was corrected" in body and "What the University letter proves" in body and "How the engine decided" in body and "Same verdict, but the result moves to −20%" in body; shot("final")
             page.click(".alt summary"); page.click("text=East mill used 40% less water per metre of cloth"); settle()
             assert page.inner_text(".verdict b") == "Backed by the records" and "asks a different question" in page.inner_text("#result")
             page.click("#v-sources"); assert page.locator(".lib li").count() == 12
