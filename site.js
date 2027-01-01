@@ -47,12 +47,55 @@ function addSource(s) {
   save(); return true;
 }
 
-async function post(path, body) {
+/* ---- the visitor's own AI. Kept in this tab only: not in projects, not in localStorage, never shown again. ---- */
+const AI = { openai: ['OpenAI (ChatGPT models)', 'https://platform.openai.com/api-keys'], anthropic: ['Anthropic (Claude)', 'https://platform.claude.com/settings/keys'], gemini: ['Google Gemini', 'https://aistudio.google.com/apikey'], mistral: ['Mistral', 'https://console.mistral.ai/api-keys'], groq: ['Groq', 'https://console.groq.com/keys'], openrouter: ['OpenRouter (most models)', 'https://openrouter.ai/settings/keys'] };
+let ai = null; try { ai = JSON.parse(sessionStorage.getItem('sr-ai')); } catch { /* storage blocked */ }
+function setAI(next) { ai = next; try { next ? sessionStorage.setItem('sr-ai', JSON.stringify(next)) : sessionStorage.removeItem('sr-ai'); } catch { /* kept in memory */ } drawAI(); drawInput(); }
+function drawAI() { $('aiButton').textContent = ai ? `Using your ${ai.name} key` : 'Use your own AI key'; }
+const aiHeaders = x => ({ 'X-AI-Key': x.key, 'X-AI-Provider': x.provider, 'X-AI-Model': x.model || '' });
+const savedCase = b => { const s = samples[P().sample]; return !!s && !altered() && [s.headline, ...s.try].includes(b.headline); };
+const needsAI = (path, b) => ai && (path === '/api/summary' || path === '/api/investigate' && !savedCase(b));
+function aiDialog(provider = ai?.provider || 'openai') {
+  const box = document.createElement('dialog'); box.className = 'ai';
+  box.innerHTML = `<form method="dialog" autocomplete="off"><h2>Use your own AI key</h2><p>Your key stays in this browser tab. It travels with each check through our server to the AI company you choose. We never save it, and it is gone when you close the tab.</p>
+<label for="ap">AI company</label><select id="ap">${Object.entries(AI).map(([k, [n]]) => `<option value="${k}" ${k === provider ? 'selected' : ''}>${n}</option>`).join('')}</select>
+<div id="aOne"><label for="ak">API key</label><input id="ak" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="400" placeholder="Paste your key"><p class="hint"><a id="al" target="_blank" rel="noopener noreferrer"></a>. Use a separate key with a low spending limit, so you can delete it any time.</p></div>
+<div id="aTwo" hidden><label for="am">Model</label><select id="am"></select></div>
+<p class="bad" id="ae" role="alert"></p>
+<div class="row">${ai ? '<button type="button" class="btn left" id="ar">Remove my key</button>' : '<button type="button" class="btn left" id="ao">Sign in with OpenRouter</button>'}<button type="button" class="btn" id="dc">Cancel</button><button class="btn main" id="ag">Connect</button></div>
+<p class="hint">A ChatGPT Plus or Claude Pro plan is not an API key, and no website should ask for that login. <a href="https://github.com/whyparamvir/SourceRabbit#use-your-own-ai" target="_blank" rel="noopener noreferrer">Use a Claude plan on your own computer</a>.</p></form>`;
+  document.body.append(box); box.showModal();
+  let found = null; const q = id => box.querySelector('#' + id), sync = () => { const a = AI[q('ap').value]; q('al').href = a[1]; q('al').textContent = `Get a key from ${a[0].split(' (')[0]}`; };
+  const showModels = (d, now) => { found = d; q('am').replaceChildren(...d.models.map(m => new Option(m, m, false, m === (now || d.model)))); q('aOne').hidden = true; q('aTwo').hidden = false; q('ap').disabled = true; const so = q('ao'); if (so) so.hidden = true; q('ag').textContent = 'Use this model'; q('am').focus(); };
+  sync(); q('ap').onchange = sync; q('ak').focus();
+  box.onclose = () => box.remove(); q('dc').onclick = () => box.close();
+  if (ai) q('ar').onclick = () => { setAI(null); box.close(); toast('Your key was removed'); }; else q('ao').onclick = signIn;
+  const connect = async (provider, key) => { q('ae').textContent = ''; q('ag').disabled = true; q('ag').textContent = 'Checking…';
+    try { showModels({ ...await send('/api/ai/models', {}, aiHeaders({ key, provider })), key }); } catch (e) { q('ae').textContent = e.message + '.'; q('ag').textContent = 'Connect'; } q('ag').disabled = false; };
+  box.querySelector('form').onsubmit = e => { e.preventDefault();
+    if (found) { setAI({ provider: found.provider, name: found.name, key: found.key, model: q('am').value }); q('ak').value = ''; box.close(); toast(`Connected to ${ai.name}`); return; }
+    const key = q('ak').value.trim(); if (!key) return q('ak').focus(); connect(q('ap').value, key); };
+  return { connect: (p, k) => { q('ap').value = p; sync(); return connect(p, k); } };
+}
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function signIn() {  // OpenRouter's official sign-in: the visitor approves there and gets a key they can revoke
+  const verifier = b64(crypto.getRandomValues(new Uint8Array(48))), digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  try { sessionStorage.setItem('sr-verify', verifier); } catch { return toast('This browser blocks sign-in. Paste a key instead'); }
+  location.href = 'https://openrouter.ai/auth?' + new URLSearchParams({ callback_url: location.origin + '/', code_challenge: b64(new Uint8Array(digest)), code_challenge_method: 'S256' });
+}
+async function finishSignIn() {
+  const code = new URLSearchParams(location.search).get('code'); if (!code) return;
+  history.replaceState(null, '', '/'); let verifier = ''; try { verifier = sessionStorage.getItem('sr-verify') || ''; sessionStorage.removeItem('sr-verify'); } catch { /* nothing saved */ }
+  if (!verifier) return;  // not a sign-in this tab started
+  try { const { key } = await send('/api/ai/openrouter', { code, verifier }); aiDialog('openrouter').connect('openrouter', key); } catch (e) { toast(e.message); }
+}
+const post = (path, body) => send(path, body, needsAI(path, body) ? aiHeaders(ai) : {});
+async function send(path, body, extra = {}) {
   let res;
-  try { res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  try { res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...extra }, body: JSON.stringify(body) }); }
   catch { throw new Error('The site did not answer. Check your connection and try again'); }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Something went wrong. Try again');
+  if (!res.ok) throw Object.assign(new Error(typeof data.detail === 'string' ? data.detail : 'Something went wrong. Try again'), { status: res.status });
   return data;
 }
 let toasting; function toast(t) { $('toast').textContent = t; clearTimeout(toasting); toasting = setTimeout(() => $('toast').textContent = '', 2600); }
@@ -99,7 +142,7 @@ function drawInput() {
   $('basis').innerHTML = mode !== 'claim' ? '' : text.length
     ? `<span>Checking against <b>${use.length} of ${p.sources.length} sources</b></span><button type="button" class="quiet" data-view="sources">Choose sources</button><button type="button" class="quiet" data-add>Add a source</button>`
     : `<div class="drop" id="drop"><b>What is the claim based on?</b><br>Add the reports, tables or records behind it. You can drop text or CSV files here.<div class="tools mid"><button type="button" class="btn" data-add>Paste text</button><button type="button" class="btn" data-pick>Choose files</button></div></div>`;
-  $('hint').textContent = { claim: !use.length ? '' : altered() ? `${config.reader} will read your sources. We do not store them.` : 'Fictional example. The AI readings were saved earlier.', source: 'Pages are read by Firecrawl. Papers are looked up in Crossref and OpenAlex.', research: 'Searches published papers in OpenAlex or Crossref.' }[mode];
+  $('hint').textContent = { claim: !use.length ? '' : altered() ? (ai ? `${ai.name} will read your sources with your key. We store neither.` : `${config.reader} will read your sources. We do not store them.`) : 'Fictional example. The AI readings were saved earlier.', source: 'Pages are read by Firecrawl. Papers are looked up in Crossref and OpenAlex.', research: 'Searches published papers in OpenAlex or Crossref.' }[mode];
   $('stages').innerHTML = mode === 'claim' && s?.editions.length ? `<div class="stages"><p>Pick a time to see the answer change as records arrive.</p><div class="steps">${s.editions.map((t, i) => `<button type="button" data-stage="${t}" aria-pressed="${t === p.stage}"><b>${t}</b>${['First draft', 'West’s log arrives', 'West corrects it'][i]}</button>`).join('')}</div></div>` : '';
 }
 
@@ -287,6 +330,7 @@ function drawSource(d) {
 }
 const waiting = t => `<div class="wait"><i></i>${t}</div>`;
 const render = (m, d) => ({ claim: drawClaim, source: drawSource, research: drawResearch })[m](d);
+const failed = (e, usesAI) => `<div class="note"><p>${esc(e.message)}.</p>${usesAI && [401, 402, 422, 429, 503].includes(e.status) ? `<div class="tools"><button type="button" class="btn main" data-ai>${ai ? 'Change my AI key' : 'Use your own AI key'}</button></div>` : ''}</div>`;
 async function go() {
   let value = $('text').value.trim();
   if (mode !== 'source' && /^(https?:\/\/|www\.|(doi:)?\s*10\.\d{4,9}\/)\S+$/i.test(value)) setMode('source', value);
@@ -306,7 +350,7 @@ async function go() {
     if (mine !== run) return;
     if (now === 'claim' && old?.reading && old.headline !== d.headline) d.compared = old.reading;
     last = d; if (now === 'claim') sortSources(d); render(now, d); remember(now, value, d); drawInput();
-  } catch (e) { if (mine === run) { last = null; $('result').innerHTML = `<div class="note"><p>${esc(e.message)}.</p></div>`; } }
+  } catch (e) { if (mine === run) { last = null; $('result').innerHTML = failed(e, now !== 'source'); } }
   finally { if (mine === run) { $('go').disabled = false; $('go').textContent = MODES[mode].go; $('result').classList.remove('busy'); } }
 }
 function reportText() {
@@ -340,7 +384,8 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) { if (!e.target.closest('#side')) $('side').classList.remove('open'); return; }
   const d = b.dataset;
-  if (d.mode) { if (d.mode !== mode) { setMode(d.mode); $('text').focus(); } }
+  if ('ai' in d) aiDialog();
+  else if (d.mode) { if (d.mode !== mode) { setMode(d.mode); $('text').focus(); } }
   else if (d.view) show(d.view);
   else if (d.open) openProject(d.open);
   else if ('menu' in d) $('side').classList.toggle('open');
@@ -377,7 +422,7 @@ $('filter').oninput = e => { filter = e.target.value; drawSources(); };
 async function summary() {
   const mine = run, d = last; $('summary').innerHTML = waiting('Reading the abstracts and checking quotes');
   try { const s = (await post('/api/summary', { text: d.question })).summary; if (mine !== run) return; d.summary = s; $('summary').innerHTML = drawSummary(s, d.papers); save(); }
-  catch (e) { if (mine === run) $('summary').innerHTML = `<div class="note"><p>${esc(e.message)}.</p></div>`; }
+  catch (e) { if (mine === run) $('summary').innerHTML = failed(e, true); }
 }
 for (const t of ['dragover', 'dragleave', 'drop']) document.addEventListener(t, e => { if (!e.dataTransfer?.types.includes('Files')) return; e.preventDefault(); $('drop')?.classList.toggle('over', t === 'dragover'); if (t === 'drop') addFiles([...e.dataTransfer.files]); });
-Promise.all([fetch('/api/samples').then(r => r.json()), fetch('/api/config').then(r => r.json())]).then(([s, c]) => { samples = s; config = c; load(); mode = 'claim'; text.claim = samples[P().sample]?.headline || ''; setMode('claim'); draw(); if (P().sample) go(); });
+Promise.all([fetch('/api/samples').then(r => r.json()), fetch('/api/config').then(r => r.json())]).then(([s, c]) => { samples = s; config = c; load(); mode = 'claim'; text.claim = samples[P().sample]?.headline || ''; setMode('claim'); drawAI(); draw(); finishSignIn(); if (P().sample) go(); });

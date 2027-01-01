@@ -14,7 +14,7 @@ An evidence engine for claims about numbers. Give it a claim and the documents b
 
 Built for **HackOrbit 2027, problem 03: Five sources, one claim**. The brief's mill story is one built-in example. The engine works on any claim that a quantity rose, fell or held steady between two periods, and was tested on ten industries. Every company in the samples is fictional.
 
-**Contents:** [What it does](#what-it-does) · [Try it in two minutes](#try-it-in-two-minutes) · [How it answers the brief](#how-it-answers-the-brief) · [How to use it](#how-to-use-it) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Methodology](#methodology) · [Run it yourself](#run-it-yourself) · [Limits](#limits) · [Privacy](#privacy-and-security) · [Credits and references](#credits-and-references)
+**Contents:** [What it does](#what-it-does) · [Try it in two minutes](#try-it-in-two-minutes) · [How it answers the brief](#how-it-answers-the-brief) · [How to use it](#how-to-use-it) · [Use your own AI](#use-your-own-ai) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Methodology](#methodology) · [Run it yourself](#run-it-yourself) · [Limits](#limits) · [Privacy](#privacy-and-security) · [Credits and references](#credits-and-references)
 
 ## What it does
 
@@ -78,6 +78,34 @@ The samples need no key and no setup.
 **Research a question.** Ask in plain words. Save useful papers to the project and copy the reference list.
 
 **Edit the example.** [`/case`](https://sourcerabbit.onrender.com/case) lets you change any Riverloom figure and watch the verdict move.
+
+## Use your own AI
+
+The samples need no AI account. To check your own documents, connect yours with **Use your own AI key** in the sidebar.
+
+| Option | How |
+|---|---|
+| **API key** | OpenAI, Anthropic (Claude), Google Gemini, Mistral, Groq or OpenRouter. Paste it, and the app checks it and lists the models you can use |
+| **Sign in with OpenRouter** | Approve SourceRabbit on OpenRouter's own page. You can set a limit there and revoke it at any time |
+| **Claude subscription** | Runs on your own computer only, through Claude Code (below) |
+
+**How your key is protected**
+
+- It stays in the browser tab. It is not put in projects, and it is gone when you close the tab.
+- It is sent over HTTPS with each check that needs it, used in memory for that check, then forgotten. The server never saves, logs or caches it, and never repeats it in an error.
+- It can only go to the provider you picked. The six addresses are fixed in [`own.py`](own.py), and redirects are not followed.
+- The server refuses keys sent over an unencrypted connection, and limits how often keys can be tried.
+- The built-in samples never spend your credit.
+
+Our server does handle your key while a check runs, so you are trusting this site for that moment. Use a separate key with a low spending limit, and delete it when you are done. If you would rather not trust a website at all, run SourceRabbit yourself.
+
+**Why not ChatGPT Plus or Claude Pro on the website?** Those plans are not API keys, and a website should never ask for that login. With a Claude plan you can run the app on your own computer, signed in to [Claude Code](https://claude.com/claude-code):
+
+```sh
+SR_MODEL=claude-code/claude-haiku-5-5 python -m uvicorn server:app --port 8073 --no-access-log
+```
+
+On Windows PowerShell, run `$env:SR_MODEL="claude-code/claude-haiku-5-5"` first, then the rest of the command. Never do this on a public server.
 
 ## How it works
 
@@ -214,7 +242,7 @@ Open http://127.0.0.1:8073. Samples, research search and paper checks work witho
 
 | Variable | Needed for |
 |---|---|
-| `MISTRAL_API_KEY` | Checking your own documents, and new AI research summaries |
+| `MISTRAL_API_KEY` | Shared AI for visitors without a key: checking your own documents, and new AI research summaries |
 | `FIRECRAWL_API_KEY` | Reading web pages |
 | `OPENALEX_API_KEY` | Optional. Gives research search its own daily allowance |
 
@@ -223,7 +251,7 @@ Keep keys in your host's secret store or Windows Credential Manager, never in th
 **Tests**
 
 ```sh
-python -m unittest -q test_pipeline test_server    # 40 tests
+python -m unittest -q test_pipeline test_server test_own    # 50 tests
 node --test *.test.cjs                             # 29 tests
 python smoke.py http://127.0.0.1:8073/             # browser walk-through, needs Playwright and Chrome
 python bench/fuzz.py 20000                         # decision code against brute force
@@ -239,6 +267,7 @@ python bench/stats.py                              # recompute intervals and p-v
 | `kernel.py` | The exact decision. No AI, no network |
 | `report.py` | Safe sentence, trail, sums, next record and stress test |
 | `research.py` | Papers, retractions and web pages |
+| `own.py` | Visitors' own AI keys |
 | `llm.py`, `server.py` | Model access, web server, limits and privacy rules |
 | `check.html`, `site.js`, `site.css` | The app |
 | `index.html`, `engine.js`, `evidence.js` | The editable Riverloom case, also available offline |
@@ -257,10 +286,10 @@ python bench/stats.py                              # recompute intervals and p-v
 ## Privacy and security
 
 - Projects stay in your browser. The server writes none of your text to disk or logs.
-- Checking your own documents sends their text to Mistral. Links go to Firecrawl. Questions go to OpenAlex or Crossref. Public lookups stay in server memory for up to 30 minutes.
+- Checking your own documents sends their text to Mistral, or to the AI company you choose if you use your own key. Links go to Firecrawl. Questions go to OpenAlex or Crossref. Public lookups stay in server memory for up to 30 minutes.
 - Text that looks like an email address, password or key is refused before it is sent.
 - Documents are treated as data, and the model is told to ignore instructions inside them. Since the model cannot give a verdict, a document cannot simply tell it to approve a claim.
-- Keys stay on the server. The page loads no outside scripts, fonts or trackers.
+- The site's own keys stay on the server. A visitor's key is never saved ([details](#use-your-own-ai)). The page loads no outside scripts, fonts or trackers.
 - Request limits reset when the server restarts. Set a spending cap with your provider before hosting this for the public.
 
 ## Credits and references

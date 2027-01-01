@@ -215,6 +215,7 @@ def _reserve(visitor):
 async def privacy(request: Request, call_next):
     response = await call_next(request)
     response.headers["Cache-Control"] = "public, max-age=604800" if request.url.path.endswith(".woff2") else "no-store"
+    response.headers["Strict-Transport-Security"] = "max-age=31536000"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
@@ -309,7 +310,8 @@ def _is_sample(packet):
             and all((d.id, d.title, d.text) in texts for d in packet.docs))
 
 
-def _investigate(packet):
+def _investigate(packet, live=None):
+    live = live or LIVE_MODEL
     import pipeline
     import report
     from cases import SAMPLES
@@ -318,17 +320,77 @@ def _investigate(packet):
     docs = [d.model_dump() for d in packet.docs]
     stored = lambda d: DEMO_CACHE if (d["id"], d["title"], d["text"]) in fictional else None
     with ThreadPoolExecutor(8) as pool:
-        records = list(pool.map(lambda d: pipeline.read_document(d, MODEL if stored(d) else LIVE_MODEL, stored(d)), docs))
+        records = list(pool.map(lambda d: pipeline.read_document(d, MODEL if stored(d) else live, stored(d)), docs))
     resolved = {**pipeline.resolve(records), "records": records, "titles": {d["id"]: d["title"] for d in docs}}
     if packet.complete and not resolved["complete"] and not any(r["sites"] for r in records):
         resolved.update(complete=True, confirmed=True)
     ours = all(stored(d) for d in docs)
     known = ours and packet.headline in {h for s in SAMPLES.values() for h in [s["headline"], *s["try"]]}
-    claim = pipeline.read_claim(packet.headline, resolved["sites"], MODEL if known else LIVE_MODEL, DEMO_CACHE if known else None)
-    things = report.name_things(docs, MODEL if ours else LIVE_MODEL, DEMO_CACHE if ours else None)
+    claim = pipeline.read_claim(packet.headline, resolved["sites"], MODEL if known else live, DEMO_CACHE if known else None)
+    things = report.name_things(docs, MODEL if ours else live, DEMO_CACHE if ours else None)
     out = report.build(packet.headline, claim, resolved, things)
     out["stress"] = report.stress(claim, records, resolved["titles"], things, resolved.get("confirmed", False))
     return out
+
+
+_own_calls = deque()
+OWN_ERRORS = {"key": (401, "Your {} key was refused. Check it, or make a new one"), "credit": (402, "Your {} account is out of credit or over its limit. Top it up, or wait and try again"),
+              "model": (422, "That {} model could not do this. Choose another model"), "down": (503, "{} is not answering right now. Try again in a minute")}
+
+
+def _own(request):
+    """The visitor's own AI key for this request only. Refused over an unencrypted connection."""
+    import own
+    try:
+        mine = own.read(request.headers)
+    except ValueError:
+        raise HTTPException(400, "That key does not look right. Copy it again") from None
+    if mine is None:
+        return None
+    if request.url.scheme != "https" and request.url.hostname not in ("127.0.0.1", "localhost"):
+        raise HTTPException(400, "Keys are only accepted over a secure connection")
+    who = hash(request.client.host if request.client else "unknown")
+    with _lock:  # slows down anyone testing stolen keys here
+        now = time.monotonic()
+        while _own_calls and _own_calls[0][0] < now - 60:
+            _own_calls.popleft()
+        if sum(w == who for _, w in _own_calls) >= 12 or len(_own_calls) >= 60:
+            raise HTTPException(429, "Too many requests. Wait a minute and try again")
+        _own_calls.append((now, who))
+    return mine
+
+
+def _own_error(error, provider):
+    from own import PROVIDERS
+    status, text = OWN_ERRORS[error.kind]
+    return HTTPException(status, text.format(PROVIDERS[provider]["name"]))
+
+
+@app.post("/api/ai/models")
+async def ai_models(request: Request):
+    import own
+    mine = _own(request)
+    if mine is None:
+        raise HTTPException(400, "Add a key first")
+    try:
+        return await run_in_threadpool(own.models, mine)
+    except own.Refused as e:
+        raise _own_error(e, mine.provider) from None
+
+
+@app.post("/api/ai/openrouter")
+async def ai_openrouter(request: Request):
+    import own
+    try:
+        d = json.loads(await _body(request, 2000)); code, verifier = d["code"], d["verifier"]
+        if not (isinstance(code, str) and isinstance(verifier, str) and re.fullmatch(r"[\w.~-]{4,300}", code) and re.fullmatch(r"[\w.~-]{43,128}", verifier)):
+            raise ValueError
+    except (ValueError, KeyError, TypeError, RecursionError):
+        raise HTTPException(400, "That sign-in did not finish. Try again") from None
+    try:
+        return {"key": await run_in_threadpool(own.exchange, code, verifier)}
+    except own.Refused:
+        raise HTTPException(401, "That sign-in did not finish. Try again") from None
 
 
 async def _body(request, limit):
@@ -397,12 +459,16 @@ async def research_summary(request: Request):
     import llm
     import research
     text = await _ask(request)
-    _reserve(hash(request.client.host if request.client else "unknown"))
+    mine = _own(request)
+    if mine is None:
+        _reserve(hash(request.client.host if request.client else "unknown"))
     def work():
-        return research.summarise(text, research.search(text)["papers"], LIVE_MODEL)
+        return research.summarise(text, research.search(text)["papers"], mine or LIVE_MODEL)
     try:
         return {"summary": await run_in_threadpool(work)}
-    except (llm.LLMError, research.Unavailable):
+    except (llm.LLMError, research.Unavailable) as e:
+        if mine is not None and hasattr(e, "kind"):
+            raise _own_error(e, mine.provider) from None
         raise HTTPException(503, "The summary service is unavailable right now. The papers below are still live") from None
 
 
@@ -436,11 +502,14 @@ async def investigate(request: Request):
         raise HTTPException(400, "Add a headline and at least one document") from None
     if any(SECRET.search(unicodedata.normalize("NFKC", t)) for d in packet.docs for t in (d.title, d.text)) or SECRET.search(packet.headline):
         raise HTTPException(400, "This looks like it contains an email address, password or key. Remove it first")
-    if not _is_sample(packet):
+    mine = _own(request)
+    if mine is None and not _is_sample(packet):
         _reserve(hash(request.client.host if request.client else "unknown"))
     try:
-        return await run_in_threadpool(_investigate, packet)
-    except llm.LLMError:
+        return await run_in_threadpool(_investigate, packet, mine)
+    except llm.LLMError as e:
+        if mine is not None and hasattr(e, "kind"):
+            raise _own_error(e, mine.provider) from None
         raise HTTPException(503, "The reading service is unavailable. The stored examples still work") from None
     except Exception:
         raise HTTPException(502, "These documents could not be checked") from None

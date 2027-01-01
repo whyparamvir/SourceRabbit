@@ -108,6 +108,9 @@ def chat(model, prompt, system=None, max_tokens=1500, as_json=False, temperature
     """Return (text, usage). Cached by content when a directory is given. No provider fallback."""
     import hashlib
     from pathlib import Path
+    if hasattr(model, "provider"):  # the visitor's own key: nothing is cached or counted
+        import own
+        return own.chat(model, prompt, system, max_tokens, as_json)
     messages = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
     body = {"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": temperature, "random_seed": seed}
     if as_json:
