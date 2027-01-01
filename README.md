@@ -6,7 +6,7 @@
 
 An evidence engine for claims about numbers. Give it a claim and the documents behind it. It traces where the number came from, computes every result the records allow, tests how much each source matters, and tells you what you can safely say.
 
-[**Open the live app**](https://sourcerabbit.onrender.com) · [Watch the 2-minute demo](https://github.com/whyparamvir/SourceRabbit/releases/tag/demo) · [Test results](https://sourcerabbit.onrender.com/results) · [Full benchmark notes](BENCHMARKS.md)
+[**Open the live app**](https://sourcerabbit.onrender.com) · [Watch the 2-minute demo](https://whyparamvir.github.io/SourceRabbit/) · [Test results](https://sourcerabbit.onrender.com/results) · [Full benchmark notes](BENCHMARKS.md)
 
 <img src="docs/result.png" alt="SourceRabbit strikes out 40% and writes 5% beside it in the headline: Riverloom cut water use by 40% across its factories" width="880">
 
