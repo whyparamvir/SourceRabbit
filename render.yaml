@@ -13,3 +13,5 @@ services:
         sync: false       # typed into Render's dashboard, never stored in the repository
       - key: FIRECRAWL_API_KEY
         sync: false       # optional, needed to read web pages
+      - key: OPENALEX_API_KEY
+        sync: false       # optional and free, gives research search its own daily allowance

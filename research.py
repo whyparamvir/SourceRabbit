@@ -25,6 +25,7 @@ class Unavailable(Exception):
 
 
 def _get(url, polite=False):
+    """Cached GET. An OpenAlex key, if the server has one, is added after caching and never returned."""
     with _lock:
         hit = _memory.get(url)
         if hit and hit[0] > time.monotonic():
@@ -34,7 +35,9 @@ def _get(url, polite=False):
             _next[0] = time.monotonic() + wait + 1.05
     time.sleep(wait)
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=20) as r:
+        token = llm.key("OPENALEX_API_KEY") if url.startswith("https://api.openalex.org/") else ""
+        target = url + ("&" if "?" in url else "?") + "api_key=" + urllib.parse.quote(token) if token else url
+        with urllib.request.urlopen(urllib.request.Request(target, headers=AGENT), timeout=20) as r:
             data = json.loads(r.read(8_000_000))
     except urllib.error.HTTPError as e:
         if e.code == 404:
@@ -98,7 +101,7 @@ def search(question, limit=12):
         d = _get("https://api.openalex.org/works?per-page=30&search=" + urllib.parse.quote(query))
         found, where = [_openalex(w) for w in d["results"]], "OpenAlex"
     except Unavailable:
-        d = _get("https://api.crossref.org/works?rows=30&query.bibliographic=" + urllib.parse.quote(query), polite=True)
+        d = _get("https://api.crossref.org/works?rows=40&filter=has-abstract:true&query.bibliographic=" + urllib.parse.quote(query), polite=True)
         found, where = [_crossref(w) for w in d["message"]["items"] if w.get("type") in ("journal-article", "posted-content", "proceedings-article", "report", "book-chapter")], "Crossref"
     keep, seen, wanted = [], set(), terms(question)
     for rank, p in enumerate(found):

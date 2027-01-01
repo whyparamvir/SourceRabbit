@@ -99,7 +99,7 @@ function drawInput() {
   $('basis').innerHTML = mode !== 'claim' ? '' : text.length
     ? `<span>Checking against <b>${use.length} of ${p.sources.length} sources</b></span><button type="button" class="quiet" data-view="sources">Choose sources</button><button type="button" class="quiet" data-add>Add a source</button>`
     : `<div class="drop" id="drop"><b>What is the claim based on?</b><br>Add the reports, tables or records behind it. You can drop text or CSV files here.<div class="tools mid"><button type="button" class="btn" data-add>Paste text</button><button type="button" class="btn" data-pick>Choose files</button></div></div>`;
-  $('hint').textContent = { claim: !use.length ? '' : altered() ? `${config.reader} will read your sources. We do not store them.` : 'Fictional example. The AI readings were saved earlier.', source: 'Pages are read by Firecrawl. Papers are looked up in Crossref and OpenAlex.', research: 'Searches published papers in OpenAlex.' }[mode];
+  $('hint').textContent = { claim: !use.length ? '' : altered() ? `${config.reader} will read your sources. We do not store them.` : 'Fictional example. The AI readings were saved earlier.', source: 'Pages are read by Firecrawl. Papers are looked up in Crossref and OpenAlex.', research: 'Searches published papers in OpenAlex or Crossref.' }[mode];
   $('stages').innerHTML = mode === 'claim' && s?.editions.length ? `<div class="stages"><p>New records arrive as the deadline gets closer. Watch the answer change.</p><div class="steps">${s.editions.map((t, i) => `<button type="button" data-stage="${t}" aria-pressed="${t === p.stage}"><b>${t}</b>${['First draft', 'West’s log arrives', 'West corrects it'][i]}</button>`).join('')}</div></div>` : '';
 }
 
