@@ -469,7 +469,7 @@ async def research_summary(request: Request):
     except (llm.LLMError, research.Unavailable) as e:
         if mine is not None and hasattr(e, "kind"):
             raise _own_error(e, mine.provider) from None
-        raise HTTPException(503, "The summary service is unavailable right now. The papers below are still live") from None
+        raise HTTPException(503, "Our shared Mistral credit has run out for now. Use your own AI key. The papers below still work" if str(e).startswith(("quota", "rejected 402", "authentication")) else "The summary service is unavailable right now. The papers below are still live") from None
 
 
 @app.post("/api/source")
@@ -510,7 +510,7 @@ async def investigate(request: Request):
     except llm.LLMError as e:
         if mine is not None and hasattr(e, "kind"):
             raise _own_error(e, mine.provider) from None
-        raise HTTPException(503, "The reading service is unavailable. The stored examples still work") from None
+        raise HTTPException(503, "Our shared Mistral credit has run out for now. Use your own AI key, or try the built-in examples" if str(e).startswith(("quota", "rejected 402", "authentication")) else "The reading service is unavailable. The stored examples still work") from None
     except Exception:
         raise HTTPException(502, "These documents could not be checked") from None
 

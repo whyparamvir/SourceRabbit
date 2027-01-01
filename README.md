@@ -14,6 +14,9 @@ An evidence engine for claims about numbers. Give it a claim and the documents b
 
 Built for **HackOrbit 2027, problem 03: Five sources, one claim**. The brief's mill story is one built-in example. The engine works on any claim that a quantity rose, fell or held steady between two periods, and was tested on ten industries. Every company in the samples is fictional.
 
+> [!IMPORTANT]
+> **Checking your own documents currently needs your own AI key.** The live app reads documents with Mistral, but our benchmark runs used up this month's Mistral allowance. Until that credit is refilled, or resets on 4 January 2027, choose **Use your own AI key** in the sidebar ([how it works and how your key is protected](#use-your-own-ai)). The built-in examples, paper search and source checks work without a key.
+
 **Contents:** [What it does](#what-it-does) · [Try it in two minutes](#try-it-in-two-minutes) · [How it answers the brief](#how-it-answers-the-brief) · [How to use it](#how-to-use-it) · [Use your own AI](#use-your-own-ai) · [How it works](#how-it-works) · [Benchmarks](#benchmarks) · [Methodology](#methodology) · [Run it yourself](#run-it-yourself) · [Limits](#limits) · [Privacy](#privacy-and-security) · [Credits and references](#credits-and-references)
 
 ## What it does
@@ -81,7 +84,7 @@ The samples need no key and no setup.
 
 ## Use your own AI
 
-The samples need no AI account. To check your own documents, connect yours with **Use your own AI key** in the sidebar.
+The samples need no AI account. For your own documents, the app's backend uses Mistral (`mistral-small-2603`). That shared credit has run out for now, so either connect your own account with **Use your own AI key** in the sidebar, or wait until the project's Mistral credit is refilled.
 
 | Option | How |
 |---|---|
@@ -251,7 +254,7 @@ Keep keys in your host's secret store or Windows Credential Manager, never in th
 **Tests**
 
 ```sh
-python -m unittest -q test_pipeline test_server test_own    # 50 tests
+python -m unittest -q test_pipeline test_server test_own    # 51 tests
 node --test *.test.cjs                             # 29 tests
 python smoke.py http://127.0.0.1:8073/             # browser walk-through, needs Playwright and Chrome
 python bench/fuzz.py 20000                         # decision code against brute force
@@ -296,7 +299,7 @@ python bench/stats.py                              # recompute intervals and p-v
 
 **Problem.** The Riverloom scenario and its figures come from the HackOrbit 2027 problem 03 brief.
 
-**AI assistance.** The code, interface, sample documents and tests were made for this project with AI coding assistants (OpenAI Codex, Google Gemini and Anthropic Claude) under the team's direction. GLM-5.4 wrote the synthetic test documents. Mistral Small reads documents in the live app.
+**AI assistance.** The code, interface, sample documents and tests were made for this project with AI coding assistants (OpenAI Codex, Google Gemini and Anthropic Claude) under the team's direction. GLM-5.4 wrote the synthetic test documents. Mistral Small is the live app's shared reader, and visitors can connect another model with their own key.
 
 ### Ideas we build on
 

@@ -113,6 +113,11 @@ class OwnKey(unittest.TestCase):
         for bad in (dict(code="a b", verifier="v" * 64), dict(code="abcd1234", verifier="short"), {}, [1]):
             self.assertEqual(self.client.post("/api/ai/openrouter", json=bad).status_code, 400)
 
+    def test_visitor_without_a_key_is_told_the_shared_credit_is_gone(self):
+        with mock.patch.object(llm, "request", return_value=(402, b"{}", {})), mock.patch.object(server, "LIVE_MODEL", "mistral-small-2603"):
+            r = self.check({})
+        self.assertEqual(r.status_code, 503); self.assertIn("Use your own AI key", r.json()["detail"])
+
 
 if __name__ == "__main__":
     unittest.main()
