@@ -1,0 +1,25 @@
+210dfef1d8321ec310a8cf041129cc45da17f24872a8e7995706130403c81d3e *pipeline.py
+56a0dc01cc4465349314b4235bd719e41ff0f04cb0e0f0b5d50bddfbf711e2ee *kernel.py
+Fri Jan  1 10:59:03 UTC 2027
+
+Fri Jan  1 11:05:31 UTC 2027
+960f003ae0ae7b86d2274a9a50bd721764f3e9b480677556b217c697c142061d *bench/tsver.py
+TSVer plan, fixed before any test run: primary = ours3 + zai-glm-5-4 on v1 test labels vs published best 63.57. Same-model = ours + mistral-large-2512 vs published 62.14. Control = official pipeline + zai-glm-5-4.
+Fri Jan  1 11:09:16 UTC 2027
+pipeline/kernel re-frozen before any QuietShift test result existed
+f4c06ac7c8a969794baef0305a27350d5cf18f64bf916b11c86b6a0645e62a8f *pipeline.py
+2cbb96f076ce270aea637b4fb1eca5ecfba145e59e1b1bd1cfbd5095b0cc3269 *kernel.py
+ca04663e3fb2944ba7a47a6f74ea4aee66007480dafc4927272d14515bca087d *bench/quietshift-test.jsonl
+Fri Jan  1 11:23:44 UTC 2027
+audit prompt corrected before any test score was seen
+97fef27644f39548f50773fecf70c5ede4cbb6ac7fd98eeae35307acbb835f89 *bench/quietshift-test.jsonl
+Fri Jan  1 11:29:17 UTC 2027
+crash fix only (reading without a site field), made before any test score existed
+83a4b0f77669a9be68c002a13430af0a8554171f694c5a2723d0356329f2ccaa *pipeline.py
+Fri Jan  1 11:40:58 UTC 2027
+Haiku comparison, fixed before any score: ours, cot, pot on packets [::5] of the frozen test, model claude-haiku-5-5 through Claude Code. pipeline and kernel unchanged.
+83a4b0f77669a9be68c002a13430af0a8554171f694c5a2723d0356329f2ccaa *pipeline.py
+2cbb96f076ce270aea637b4fb1eca5ecfba145e59e1b1bd1cfbd5095b0cc3269 *kernel.py
+Fri Jan  1 12:16:15 UTC 2027
+after all scoring: CSV figures accepted, empty evidence gives no sentence. No reading in the Haiku test sample changed.
+471dbfb800543fd2a50dd624145815b4768ae17fd929200cd51e09f741e9d0f1 *pipeline.py

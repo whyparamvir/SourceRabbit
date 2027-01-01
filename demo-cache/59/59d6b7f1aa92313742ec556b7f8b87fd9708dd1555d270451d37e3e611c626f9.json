@@ -1,0 +1,1 @@
+{"text": "{\"role\":\"measurement\",\"sites\":[],\"replaces\":[{\"id\":\"W1\",\"quote\":\"the period 2 reading in document W1\"}],\"cites\":[],\"readings\":[{\"quote\":\"13,000 litres of water\",\"value\":\"13000\",\"unit\":\"litres\",\"what\":\"water\",\"site\":\"West\",\"kind\":\"use\",\"period\":2,\"relation\":\"exact\"}]}", "usage": {"in": 589, "out": 90, "stop": "stop"}}

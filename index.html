@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourceRabbit · Riverloom investigation</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#desk"><svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#2949d8"/><path fill="white" d="M8 32q0-9 10-13C3 9 10 2 21 17 16 1 27 1 26 17q8 1 10 9-1 4-9 5l-1 3H8Z"/><circle cx="29" cy="23" r="1.7" fill="#2949d8"/></svg>SourceRabbit</a>
+<nav><a href="/" id="homeLink">Check a headline</a><a href="#desk">Edit the numbers</a><a href="#sources">Sources</a><a href="#report">Report</a></nav>
+<button id="export" class="primary"><i data-icon="save"></i> Save report</button>
+</div></header>
+<main class="wrap">
+<section id="desk">
+<div class="hero">
+<div><div class="eyebrow"><span class="dot"></span> Riverloom <span class="line"></span> Fictional case study</div>
+<h1>Five sources, one claim<span>.</span></h1>
+<p>Trace the headline back to the original records and check the numbers.</p></div>
+<svg viewBox="0 0 395 150" class="mill" aria-hidden="true">
+<defs><pattern id="stripes" width="4" height="5" patternUnits="userSpaceOnUse"><path d="M0 0v5" stroke="#6885e6" stroke-width="1.6"/></pattern><g id="windows" fill="#3556c8"><path d="M0 0h5v10H0zm10 0h5v10h-5zm10 0h5v10h-5zm10 0h5v10h-5z"/></g><g id="tree"><path d="M0 0V-26m-9 20L0-33 9-6Z" fill="#8faaee" stroke="#375cce"/></g></defs>
+<circle cx="275" cy="61" r="47" fill="#ffcc72"/>
+<path d="M1 106Q77 48 124 72T217 85Q285 50 326 74T395 75V115H1" fill="#dbe5fc"/>
+<path d="M62 112Q105 76 139 87T266 91Q353 52 391 96V115H62" fill="#afc7f7"/>
+<g fill="none" stroke="#5675dc" stroke-width="1.4"><path d="M58 47q6-2 10 4 3-7 11-7m11-15q5-1 8 3 2-6 8-6m222 8q6-2 9 4 4-6 10-6"/></g>
+<g stroke="#284abb" stroke-width="1.6" fill="#f3f6ff"><path d="M162 99l3-70h13l4 70m23-6 3-78h13l3 78" fill="url(#stripes)"/><path d="M164 34h15m28-13h15M103 112V79l45-17v17l45-17v17l45-17v50Z"/><path d="M238 112V62l23 18v32" fill="#6584e4"/><path d="M256 112V79l26-16 29 16v33Z"/><path d="M282 63h25l27 16h-23Z" fill="#adc6ff"/><path d="M311 79h23v33h-23Z" fill="url(#stripes)"/></g>
+<use href="#windows" x="109" y="85"/><use href="#windows" x="154" y="85"/><use href="#windows" x="199" y="85"/><use href="#windows" x="266" y="86"/><path fill="#294dbf" d="M276 112V99h15v13M123 112v-12h14v12"/>
+<use href="#tree" x="83" y="113"/><use href="#tree" x="99" y="116"/><use href="#tree" x="342" y="115"/><use href="#tree" x="357" y="111"/>
+<path d="M28 112h353l-75 7 30 7-134 8 57 8H67l82-15-69-6 76-5Z" fill="#bfd3fe"/>
+<path d="M39 112h343m-260 5h65m14 4h80m-151 10h94m-35-5h126m-203 11h49" stroke="#4565d2" stroke-width="1.6"/>
+</svg></div>
+<div class="editions" id="editions" role="group" aria-label="Evidence available at deadline"></div>
+<div class="columns"><div class="stack">
+<section class="card claim">
+<div class="row"><h2><i data-icon="pen"></i> Claim to check</h2><button class="link" id="reset">Reset</button></div>
+<form id="check"><textarea id="headline" aria-label="Claim to check" maxlength="400" required rows="2"></textarea>
+<div class="row"><button id="ai" type="button" class="link"><i data-icon="spark"></i> Interpret with AI</button><button class="primary">Check claim <i data-icon="arrow"></i></button></div></form>
+<div id="reading"></div></section>
+<section class="card result" aria-live="polite" id="result"></section>
+<section class="card" id="math"></section>
+</div><aside class="stack">
+<section class="card"><div class="row"><h2><i data-icon="book"></i> Evidence</h2><a href="#sources">View all ↗</a></div>
+<div id="origins"></div></section>
+<section class="card"><div class="row"><h2><i data-icon="grid"></i> Mill records</h2><button id="edit" class="link">Edit values</button></div><div id="records"></div></section>
+</aside></div>
+</section>
+<section id="sources" hidden><div class="row"><h1>Sources</h1><a href="#desk">← Claim checker</a></div><p id="sourceInfo"></p><div id="library"></div></section>
+<section id="report" hidden><div class="row"><h1>Evidence report</h1><a href="#desk">← Claim checker</a></div><div class="card"><div class="row"><button id="copyReport">Copy report</button><button id="print">Print / PDF</button></div><pre id="reportText"></pre></div></section>
+<footer><span id="mode"></span><a id="offline" href="/offline.html" download>Download offline demo</a><span>Closed collection · Fictional records</span></footer>
+</main>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script><script src="evidence.js"></script><script src="app.js"></script>
+</body></html>

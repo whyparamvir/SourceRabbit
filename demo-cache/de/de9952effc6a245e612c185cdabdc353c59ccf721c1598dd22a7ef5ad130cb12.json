@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"East mill\",\"what_words\":\"water per metre of cloth\",\"size_words\":\"40% less\",\"valid\":true,\"scope\":\"East\",\"metric\":\"ratio\",\"direction\":\"down\",\"op\":\"eq\",\"percent\":\"40\"}", "usage": {"in": 635, "out": 50, "stop": "stop"}}

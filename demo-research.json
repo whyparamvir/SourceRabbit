@@ -1,0 +1,963 @@
+{
+ "Does a four-day work week improve productivity?": {
+  "question": "Does a four-day work week improve productivity?",
+  "searched": "four-day work week productivity",
+  "where": "OpenAlex",
+  "papers": [
+   {
+    "title": "Productivity and the four-day work week",
+    "year": 2025,
+    "doi": "10.1177/1037969x251345189",
+    "authors": [
+     "Alysia Blackham"
+    ],
+    "venue": "Alternative Law Journal",
+    "kind": "article",
+    "cited": 7,
+    "retracted": false,
+    "abstract": "Australia faces declining productivity growth, which risks affecting national prosperity. This article considers whether adopting a four-day work week in Australian labour law could boost labour productivity. It argues that the four-day work week should be seriously pursued by policy-makers, employers, employees and unions.",
+    "free": "https://journals.sagepub.com/doi/pdf/10.1177/1037969X251345189",
+    "url": "https://doi.org/10.1177/1037969x251345189",
+    "match": 1.0,
+    "key": "It argues that the four-day work week should be seriously pursued by policy-makers, employers, employees and unions.",
+    "n": 1
+   },
+   {
+    "title": "Maturity and Future of the Four-Day Work Week: An Approach to Labor Productivity and Hours Worked in Spain and the United Kingdom",
+    "year": 2026,
+    "doi": "10.4018/979-8-3373-4012-8.ch003",
+    "authors": [
+     "Cristina Gallego-Gómez",
+     "Carmen Llovet Rodríguez"
+    ],
+    "venue": "IGI Global eBooks",
+    "kind": "book-chapter",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "This chapter examines trends in labor productivity and hours worked in Spain and the United Kingdom between 2020 and 2024, using data from the OECD Productivity Base. Key indicators such as gross value added per hour worked, hourly compensation, and average hours worked per person are analyzed. The study reveals that Spain and the United Kingdom showed increases in hours worked without significant improvements in productivity, suggesting a traditional relationship between working time and economic performance. In addition to the quantitative analysis, the chapter includes semi-structured interviews with labor experts from Spain and the United Kingdom. These interviews provide a qualitative perspective on the challenges and opportunities faced by both countries in implementing labor reforms. In Spain, experts highlight the role of unions and the institutional framework in the progressive reduction of working hours. In the United Kingdom, corporate experimentation and a lack of political consensus are emphasized as barriers to structural reform. The chapter concludes that innovative labor market policies, such as those implemented in Portugal, can improve productivity without increasing workload, and proposes a reflection on the future of work in Europe in a context of social and technological transformation. Therefore, as a future line of research, we propose extending this study to countries like Portugal and other European Union countries with similar results in order to extrapolate policies currently in place to reorganize work.",
+    "free": "",
+    "url": "https://doi.org/10.4018/979-8-3373-4012-8.ch003",
+    "match": 1.0,
+    "key": "The study reveals that Spain and the United Kingdom showed increases in hours worked without significant improvements in productivity, suggesting a traditional relationship between working time and economic performance.",
+    "n": 2
+   },
+   {
+    "title": "Comparative Effects of Compressed and Reduced-Hours Four-Day Work Week Models on Productivity, Fatigue, Burnout, and Organizational Performance Outcomes",
+    "year": 2025,
+    "doi": "10.5281/zenodo.20723402",
+    "authors": [
+     "Fiza Khan",
+     "Naureen Aleem Khan"
+    ],
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "This study examines the effectiveness of four-day work week models on operational performance and employee well-being through a quantitative analysis of 100 employees drawn from pilot organizations, evenly split between compressed schedules (4x10-hour days) and reduced-hours arrangements. Grounded in Conservation of Resources Theory and the Job Demands–Resources (JD-R) Model, the research investigates the differential mechanisms through which alternative work structures influence productivity, fatigue, and organizational outcomes. Findings indicate distinct performance and well-being trade-offs between the two models. Employees in the reduced-hours condition demonstrated a 22% increase in productivity per hour with no decline in overall output, alongside a substantial reduction in burnout levels (−38%). In contrast, the compressed schedule group showed a modest productivity gain (+8%) but reported significantly higher fatigue levels (34% increase), suggesting intensified daily resource depletion despite schedule consolidation. Importantly, both models were associated with improved employee well-being compared to baseline conditions, indicating general benefits of reduced work time structures. Organizational outcomes remained stable across conditions, with customer satisfaction showing no significant variation, suggesting that efficiency gains and workload restructuring did not compromise service quality. A multivariate model explained 41% of the variance in operational and well-being outcomes, underscoring the explanatory strength of resource-based and demand-control mechanisms in alternative work arrangements. The findings contribute to organizational psychology and labor economics by differentiating the effects of compressed versus reduced-hours work designs, offering evidence-based implications for policymakers and organizations considering four-day work week implementation strategies.",
+    "free": "https://zenodo.org/records/20723403/files/20.pdf",
+    "url": "https://doi.org/10.5281/zenodo.20723402",
+    "match": 1.0,
+    "key": "The findings contribute to organizational psychology and labor economics by differentiating the effects of compressed versus reduced-hours work designs, offering evidence-based implications for policymakers and organizations considering four-day work week implementation strategies.",
+    "n": 3
+   },
+   {
+    "title": "The Impact of the Four Day Work Week on Business Productivity, Employee Wellbeing, and Profitability: An international analysis of trials in Japan, New Zealand, Iceland and Ireland",
+    "year": 2025,
+    "doi": "",
+    "authors": [
+     "Fardosa Daahir Jaamac"
+    ],
+    "venue": "NORMA",
+    "kind": "dissertation",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "This study investigates the effect of the four-day workweek on business productivity, employee welfare, and total profitability. With companies around the world coming under intense pressure to improve work-life balance and cut down on burnout, the four-day workweek has emerged as a possible big fix. This research project explores whether there are lower workweeks specifically, a five to four-day workweek that can not only achieve productivity levels or better, but also improve mental and physical health of employees, and profitability of the business without a reduction in pay. Based on global case studies in such countries as Iceland, the U.K and Spain, as well as survey data and interviews with business owners and employees, the research assesses the pros and cons of a shortened workweek. The key findings indicate that the 4-day model, if properly regulated, may bring higher satisfaction to personnel, a lower number of absences, and improved work. Nevertheless, reservations linger about scheduling, client desires, and industry-specific restrictions. The paper closes with recommendations for companies looking to make this conversion, highlighting appropriate sector and firm size specific strategies. Overall, the four-day workweek was a wonderful experience.",
+    "free": "https://norma.ncirl.ie/9181/1/fardosadaahirjaamac.pdf",
+    "url": "https://openalex.org/W7140019133",
+    "match": 1.0,
+    "key": "The key findings indicate that the 4-day model, if properly regulated, may bring higher satisfaction to personnel, a lower number of absences, and improved work.",
+    "n": 4
+   },
+   {
+    "title": "The promise of a four-day week? A critical appraisal of a management-led initiative",
+    "year": 2021,
+    "doi": "10.1108/er-02-2021-0056",
+    "authors": [
+     "Helen Delaney",
+     "Catherine Casey"
+    ],
+    "venue": "Employee Relations",
+    "kind": "article",
+    "cited": 92,
+    "retracted": false,
+    "abstract": "Purpose This article critically investigates a management-led experiment to institute a four-day work week with stated intentions of improving productivity and worker wellbeing. The article analyses the framing and implementation of the reduced work hours (RWH) trial, the responses of employees and the outcomes and implications of the trial. It raises concerns regarding the managerial appropriation of employee aspirations for more autonomy over time and improved work life. Design/methodology/approach We conducted a qualitative case study of a medium-sized company operating in the financial services sector in New Zealand. Focus groups and semi-structured interviews were conducted with 45 employees. Findings Our study finds that the promise of a four-day week attracted employee favour and individualised benefits. However, entrenched managerialist practices of performance measurement, monitoring and productivity pressures were intensified. Pro-social and collective interests evident in labour-led campaigns were absent. We urge greater critical scrutiny into seemingly advantageous “business case” initiatives for reduced work hours. Originality/value Little is known about what happens to concern for social and employee interests entailed in reduced working hours initiatives when a management-led initiative is implemented. Indeed, the majority of research focuses on the macro-level rather than interrogating the “black box” of firms. Our inquiry contributes to these debates by asking, how does a management-led RWH initiative affect employees?",
+    "free": "",
+    "url": "https://doi.org/10.1108/er-02-2021-0056",
+    "match": 1.0,
+    "key": "Originality/value Little is known about what happens to concern for social and employee interests entailed in reduced working hours initiatives when a management-led initiative is implemented.",
+    "n": 5
+   },
+   {
+    "title": "FOUR-DAY WORK WEEK HAS ADVANTAGES",
+    "year": 1973,
+    "doi": "",
+    "authors": [
+     "Josh Hodge"
+    ],
+    "venue": "Public works",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "THE FOUR-DAY WORK WEEK WAS INSTITUTED IN THE DENTON STREET DEPARTMENT IN MAY, 1972. WORK SCHEDULES WERE ALTERED SO THAT TWO CREWS WORKED MONDAYS THROUGH THURSDAYS AND A THIRD CREW WAS ON THE JOB TUESDAYS THROUGH FRIDAYS, ALLOWING THE DEPARTMENT TO CONTINUE ON A FIVE-DAY SERVICE WEEK. THE WORK DAY WAS INCREASED FROM 8 TO 10 HOURS AND, IN ADDITION, THE LUNCH HOUR WAS REDUCED FROM ONE HOUR TO 30 MINUTES. THREE MAJOR BENEFITS WERE REALIZED: HIGHER EMPLOYEE MORALE, INCREASED EFFICIENCY AND PRODUCTIVITY, AND A REDUCTION IN ABSENTEEISM.",
+    "free": "",
+    "url": "https://openalex.org/W608748544",
+    "match": 1.0,
+    "key": "THREE MAJOR BENEFITS WERE REALIZED: HIGHER EMPLOYEE MORALE, INCREASED EFFICIENCY AND PRODUCTIVITY, AND A REDUCTION IN ABSENTEEISM.",
+    "n": 6
+   },
+   {
+    "title": "Four-Day Workweek Trials and Productivity Outcomes in Knowledge-Intensive Firms",
+    "year": 2024,
+    "doi": "10.71086/iajobhrm/v11i2/iajobhrm1105",
+    "authors": [
+     "Pierre Laurent",
+     "Camille Moreau"
+    ],
+    "venue": "International Academic Journal of Organizational Behavior and Human Resource Management",
+    "kind": "article",
+    "cited": 1,
+    "retracted": false,
+    "abstract": "The existing study examines a six-month pilot of a four-day workweek model (100%-80%-100%) in 12 knowledge-intensive firms in contrast to 8 firms that maintained the standard five-day week. A quasi-experimental approach was employed by using monthly key performance indicators, time-usage records, three surveys (N = 798), and 42 interviews. Output per hour increased by 24.6 index points compared to comparison firms; at the same time, the total output remained unchanged amid an 18.9% decrease in working hours per week. A structural model shows that recovery mediated the impact of the four-day week pilot on productivity via engagement and burnout, while work intensity increased somewhat. There was no change in burnout and turnover intention; instead, there were improvements in recovery, engagement, and work-life balance. The four-day workweek thus emerges as a work-redesign intervention and not a mere reduction in hours.",
+    "free": "https://iaiest.com/iaj/index.php/IAJOBHRM/article/download/IAJOBHRM1105/3160",
+    "url": "https://doi.org/10.71086/iajobhrm/v11i2/iajobhrm1105",
+    "match": 1.0,
+    "key": "A structural model shows that recovery mediated the impact of the four-day week pilot on productivity via engagement and burnout, while work intensity increased somewhat.",
+    "n": 7
+   },
+   {
+    "title": "Examining the Effect of a Four-Day Work Week on Employee Performance",
+    "year": 2026,
+    "doi": "",
+    "authors": [
+     "Punam Devi",
+     "Twinkle Sharma",
+     "Preeti Sharma",
+     "Jatin",
+     "Gaurav"
+    ],
+    "venue": "NOLEGEIN-Journal of Performance Management & Retention Strategies",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "The impact of a four-day work week on employee performance, productivity, job satisfaction, motivation, and work-life balance is examined in this study. Organisations are increasingly exploring flexible working arrangements because of growing concerns regarding employee well- being, workplace stress, burnout, and the changing nature of work. A four-day work week generally involves reducing the number of working days while maintaining employee pay, although the exact implementation may differ across organisations. Previous workplace trials have reported improvements in work-life balance, employee well-being, job satisfaction, and productivity under appropriate conditions. The present study adopts a descriptive research design and uses both primary and secondary sources of data. Primary data were collected through a structured questionnaire from 100 employees working in different organisations. Secondary data were obtained from research articles, books, reports, and publications related to flexible working arrangements and employee performance. The questionnaire used a five-point Likert scale to assess employee perceptions regarding productivity, work-life balance, stress, motivation, job satisfaction, organisational commitment, and performance. The analysis indicates that a majority of respondents perceive the four-day work week positively. The findings suggest that a four-day work week may improve employee productivity, work-life balance, motivation, job satisfaction, and overall well-being. However, challenges related to workload management, communication, deadlines, customer service, and coordination may affect 3 successful implementation. The study concludes that a four-day work week can be an effective workplace strategy when supported by appropriate planning, workload redistribution, employee participation, and management support.",
+    "free": "https://mbajournals.in/index.php/JoPMRS/article/view/2057",
+    "url": "https://openalex.org/W7220628464",
+    "match": 1.0,
+    "key": "The findings suggest that a four-day work week may improve employee productivity, work-life balance, motivation, job satisfaction, and overall well-being.",
+    "n": 8
+   },
+   {
+    "title": "Future of work : The Dutch are quietly shifting towards a four-day work week",
+    "year": 2025,
+    "doi": "10.82444/warw.33906694",
+    "authors": [
+     "Muhammad Umar Boodoo"
+    ],
+    "venue": "Warwick Research Archive Portal (University of Warwick)",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "O’Connor’s analysis of the Netherlands’ transition to shorter working weeks provides compelling evidence that reduced-hour models can coexist with economic prosperity. With the highest part-time employment rates in the OECD and average weekly hours of just 32.1, the Dutch experience challenges conventional assumptions about productivity and economic output. The article reveals that the Netherlands maintains one of the richest GDP per capita figures in the EU despite shorter working hours, achieved through high productivity per hour and exceptional employment rates (82 per cent of the working-age population employed). However, this model hasn’t achieved gender equality — women remain concentrated in part-time roles, with only 27 per cent of in management positions. Professors’ picks offers a weekly curated selection of FT articles by and for business school faculty to connect classrooms to current events and to develop students’ critical thinking. O'Connor, Sarah, 'The Dutch are quietly shifting towards a four-day work week' Financial Times. 25 August 2025. https://www.ft.com/content/7b61e52c-93fc-4634-b9ad-fdacac5d6538",
+    "free": "https://doi.org/10.82444/warw.33906694",
+    "url": "https://doi.org/10.82444/warw.33906694",
+    "match": 1.0,
+    "key": "O’Connor’s analysis of the Netherlands’ transition to shorter working weeks provides compelling evidence that reduced-hour models can coexist with economic prosperity.",
+    "n": 9
+   },
+   {
+    "title": "The Impact of a 4-Day Work Week on Employee Productivity and Mental Health",
+    "year": 2026,
+    "doi": "10.62823/ijira/6.2(ii).9182",
+    "authors": [
+     "Vibha Batra"
+    ],
+    "venue": "INTERNATIONAL JOURNAL OF INNOVATIONS & RESEARCH ANALYSIS",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "Interest in the four-day work week has transitioned from being an outlier workplace trial to becoming an actively debated topic among researchers and policymakers. In this paper, I will evaluate the results of the major trials performed thus far, including the public sector pilot trials of Iceland (2015-2019), the world's biggest national trial in the United Kingdom (2022), the international trial known as 4 Day Week Global, and corporate trials at Microsoft Japan and Perpetual Guardian, assessing how reducing work hours affects employee productivity and wellbeing [1,2,3,4,5]. Using the framework of the Job Demands-Resources theory to explain these effects, this paper aims to show that the reduction of work hours can potentially have a positive effect on wellbeing and productivity in a scenario of workload redesign rather than just a reduction of hours [7,17,18]. It will also examine in what conditions the four-day work week may prove to be ineffective, specifically in industries with continuous coverage needs. Based on the review of the evidence so far, it can be concluded that even though the evidence gathered in the experiments thus far is consistently positive, methodological restrictions require viewing this phenomenon as a promising yet conditional approach.",
+    "free": "",
+    "url": "https://doi.org/10.62823/ijira/6.2(ii).9182",
+    "match": 1.0,
+    "key": "It will also examine in what conditions the four-day work week may prove to be ineffective, specifically in industries with continuous coverage needs.",
+    "n": 10
+   },
+   {
+    "title": "Employees‘ opinion about the 4-day work week and its relation with health and productivity.",
+    "year": 2024,
+    "doi": "",
+    "authors": [
+     "Odeta Lešinskaitė"
+    ],
+    "venue": "Vilnius University Institutional Repository",
+    "kind": "dissertation",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "Background: The four-day workweek is becoming increasingly popular worldwide, although the idea of this work schedule has existed for over 50 years, it gained the greatest popularity in the last 3 years. Employers are implementing the 4-day workweek to attract more talented employees, increase their motivation, and improve health. Studies conducted in foreign countries indicate significant benefits of a 4-day workweek for employees' physical, emotional health, and overall well-being. Therefore, it is important to understand how the 4-day workweek in Lithuania relates to employees' health and productivity. Aim of study: To evaluate the opinion of employees of Company X in Lithuania regarding the 4-day workweek and its relation with health and productivity. Objectives: 1. To assess employees' opinions on the 4-day workweek. 2. To evaluate employees’ opinion on health changes when working 4 workdays. 3. To assess employees’ opinion on productivity changes when working 4 workdays. Methodology: Employees of Company X were surveyed anonymously through a questionnaire. The questionnaire consisted of four parts: sociodemographic questions, questions about opinions on the four-day workweek, health-related questions, and questions about productivity. A total of 221 respondents participated in the survey. Statistical analysis was conducted using Microsoft Office Excel and R Commander 4.2.3. programs. Pearson's chi-square test was used for categorical variable analysis and Fisher's exact test. Results: Following statistical analysis, it was found that 95% of employees take pride in their employer's offer to work four days a week. Additionally, 97% of respondents positively evaluated this work schedule and around 99% would be inclined to work in such a regime for a long time. The majority (74%) consider their workload as medium when working four days a week. Analysing respondents' answers regarding the four-day workweek and their health, it was observed that 42% of employees believe their overall health improved. Furthermore, 70% of respondents reported an improvement in their emotional well-being, and 38% noted improved sleep. Additionally, 28% indicated reduced stress. Only 8% of respondents often feel tired, while 61% occasionally do. Fatigue is often felt by only 2% of respondents, and 34% sometimes. More than half (50%) of respondents stated that they started spending more time on physical activity and sports after starting to work four days a week. Moreover, 63% of respondents noticed increased productivity, and 27% reported a decrease in the number of sick days per year. Conclusions: 1. A significant majority (97%) of respondents positively evaluate the four-day workweek and around 99 % would prefer to work under this schedule for a long time. Additionally, a considerable portion (95%) take pride in their employer's offer of this work regime. 2. Furthermore, it was observed that the four-day workweek positively affects employees' health: 42% reported improved overall health, 70% - emotional well-being, 38% - sleep, and 28% - reduced stress. Only 8% of respondents often feel tired, while 2% often feel fatigued when working four days a week. More than half (50%) of respondents started allocating more time to physical activity and sports after starting to work four days a week. 3. Additionally, an improvement in productivity (63%) and a decrease in the number of sick days (27%) were noted. Keywords: 4-day workweek, occupational health, emotional",
+    "free": "https://repository.vu.lt/VU:ELABAETD210583801&prefLang=en_US",
+    "url": "https://openalex.org/W7248708083",
+    "match": 1.0,
+    "key": "Furthermore, it was observed that the four-day workweek positively affects employees' health: 42% reported improved overall health, 70% - emotional well-being, 38% - sleep, and 28% - reduced stress.",
+    "n": 11
+   },
+   {
+    "title": "The 4-Day Work Week & Productivity: A Critical Reassessment of Time, Labor, and Value",
+    "year": 2026,
+    "doi": "10.5281/zenodo.23399723",
+    "authors": [
+     "Kwan Hong Tan"
+    ],
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "The proposition of a four-day working week (4DWW) has rapidly transitioned from a fringe utopian ideal to a mainstream policy consideration, propelled by a series of remarkably successful large-scale trials across the globe. This paper provides a comprehensive, critical analysis of this transformative shift in the organization of work. It synthesizes the empirical evidence from the most rigorous trials to date—including the landmark studies in Iceland (2015-2019), the United Kingdom (2022), and the multi-national research published in Nature Human Behaviour (2025)—to evaluate the impacts of reduced work hours on productivity, employee well-being, and talent attraction. The evidence overwhelmingly indicates that a 4DWW model, implemented as “100-80-100” (100% pay, 80% of the time, in exchange for 100% productivity), yields significant improvements in well-being, reduces burnout and staff turnover, and enhances talent attraction, all while maintaining or even increasing organizational performance. However, this paper argues that a superficial reading of these results obscures a series of profound theoretical and practical challenges. We introduce and develop several novel analytical frameworks to move beyond a simple cost-benefit analysis. These include: 1) The Temporal Sovereignty Framework, which reframes the 4DWW as a redistribution of power over time; 2) The Productivity Measurement Paradox, which critiques the conceptual inadequacy of existing metrics for knowledge work; 3) The Reciprocity-Intensification Dialectic, which explores the tension between worker effort and well-being; 4) The Differential Access Problem, which highlights the risk of exacerbating labor market inequality; and 5) The Macro-Economic Coordination Problem, which contrasts firm-level benefits with potential systemic instability. By examining these deeper dimensions, the paper contends that the 4DWW is not merely a policy tweak but a catalyst for a fundamental reassessment of the relationship between time, labor, and value in 21st-century capitalism. We conclude that while the 4DWW holds immense promise, its sustainable and equitable implementation requires a coordinated effort of organizational redesign, technological investment, and forward-thinking public policy.",
+    "free": "https://zenodo.org/records/23399724/files/The%204-Day%20Work%20Week%20&%20Productivity%20-%20A%20Critical%20Reassessment%20of%20Time,%20Labor,%20and%20Value.pdf",
+    "url": "https://doi.org/10.5281/zenodo.23399723",
+    "match": 1.0,
+    "key": "We conclude that while the 4DWW holds immense promise, its sustainable and equitable implementation requires a coordinated effort of organizational redesign, technological investment, and forward-thinking public policy.",
+    "n": 12
+   }
+  ],
+  "facts": {
+   "count": 12,
+   "first": 1973,
+   "last": 2026,
+   "reviews": 0,
+   "retracted": 0,
+   "abstracts": 12
+  },
+  "summary": {
+   "answer": "The abstracts suggest a four-day week can raise productivity per hour in some trials without lowering output, but results differ by model and one study found no productivity gain from longer hours. Because the studies are small, mostly self-reported, and methodologically limited, the abstracts support a promising but uncertain conclusion rather than a firm one.",
+   "points": [
+    {
+     "text": "Some trials report higher output per hour with total output unchanged, for example a reduced-hours model with a 22% productivity-per-hour gain and a pilot in knowledge-intensive firms.",
+     "kind": "agree",
+     "sources": [
+      {
+       "n": 3,
+       "quote": "Employees in the reduced-hours condition demonstrated a 22% increase in productivity per hour with no decline in overall output"
+      },
+      {
+       "n": 7,
+       "quote": "the total output remained unchanged amid an 18.9% decrease in working hours per week"
+      }
+     ]
+    },
+    {
+     "text": "The two schedule types gave different results: the compressed 4x10 schedule gained only a modest 8% in productivity and brought much higher fatigue.",
+     "kind": "differ",
+     "sources": [
+      {
+       "n": 3,
+       "quote": "the compressed schedule group showed a modest productivity gain (+8%) but reported significantly higher fatigue levels (34% increase)"
+      }
+     ]
+    },
+    {
+     "text": "A critical case study of a management-led trial found that productivity pressure increased, so gains may depend on how the change is run.",
+     "kind": "differ",
+     "sources": [
+      {
+       "n": 5,
+       "quote": "entrenched managerialist practices of performance measurement, monitoring and productivity pressures were intensified"
+      }
+     ]
+    },
+    {
+     "text": "The authors of the trial review say the evidence is promising but conditional, and that concerns remain about scheduling, client needs and industry limits.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 10,
+       "quote": "methodological restrictions require viewing this phenomenon as a promising yet conditional approach"
+      },
+      {
+       "n": 4,
+       "quote": "reservations linger about scheduling, client desires, and industry-specific restrictions"
+      }
+     ]
+    }
+   ],
+   "dropped": 0
+  },
+  "saved": "1 January 2027"
+ },
+ "Is coffee bad for your heart?": {
+  "question": "Is coffee bad for your heart?",
+  "searched": "coffee heart",
+  "where": "OpenAlex",
+  "papers": [
+   {
+    "title": "Coffee and Coronary Heart Disease",
+    "year": 1992,
+    "doi": "10.1001/archinte.1992.00400210009002",
+    "authors": [
+     "Martin G. Myers",
+     "A Basinski"
+    ],
+    "venue": "Archives of Internal Medicine",
+    "kind": "article",
+    "cited": 115,
+    "retracted": false,
+    "abstract": "OBJECTIVE: We determined if coffee consumption is associated with an increased risk of developing coronary heart disease. DATA IDENTIFICATION: Articles published between 1966 and August 1991 examining a possible link between coffee and coronary heart disease were identified by a computer-aided literature search (Medline) and by standard bibliographic searches. STUDY SELECTION: All prospective cohort studies providing data on daily coffee consumption and coronary events (acute myocardial infarction and/or coronary death) were included. DATA EXTRACTION: Data from each published article were extracted. Additional unpublished data augmenting those published for one study were also included. Each cohort was categorized by reported daily coffee consumption. Incidence of coronary events at each level of coffee consumption was the primary outcome. RESULTS: Eleven prospective studies were included. The coronary events for subjects consuming little or no coffee (less than or equal to 1 cup per day) were compared with event rates for those consuming greater amounts of coffee. The studies exhibited heterogeneity of results. The typical odds ratios and 95% confidence intervals across studies were estimated by logistic regression analysis. Coffee intake from 1 to 4 cups per day was not associated with any increase in coronary heart disease occurrence compared with 1 cup or less per day (odds ratio, 1.01; confidence interval [0.93, 1.11]). The odds ratios for 4 to 6 and 6 cups or more per day compared with up to 1 cup per day were 1.01 (0.90, 1.12) and 1.09 (0.97, 1.22), respectively. CONCLUSIONS: There is no association between coffee consumption and the occurrence of coronary heart disease. This conclusion holds in the absence of adjustment for other coronary risk factors.",
+    "free": "",
+    "url": "https://doi.org/10.1001/archinte.1992.00400210009002",
+    "match": 1.0,
+    "key": "Coffee intake from 1 to 4 cups per day was not associated with any increase in coronary heart disease occurrence compared with 1 cup or less per day (odds ratio, 1.01; confidence interval [0.93, 1.11]).",
+    "n": 1
+   },
+   {
+    "title": "Coffee, caffeine, and coronary heart disease",
+    "year": 2007,
+    "doi": "10.1097/mol.0b013e3280127b04",
+    "authors": [
+     "Marilyn C. Cornelis",
+     "Ahmed El‐Sohemy"
+    ],
+    "venue": "Current Opinion in Lipidology",
+    "kind": "review",
+    "cited": 146,
+    "retracted": false,
+    "abstract": "PURPOSE OF REVIEW: This review summarizes and highlights recent advances in current knowledge of the relationship between coffee and caffeine consumption and risk of coronary heart disease. Potential mechanisms and genetic modifiers of this relationship are also discussed. RECENT FINDINGS: Studies examining the association between coffee consumption and coronary heart disease have been inconclusive. Coffee is a complex mixture of compounds that may have either beneficial or harmful effects on the cardiovascular system. Randomized controlled trials have confirmed the cholesterol-raising effect of diterpenes present in boiled coffee, which may contribute to the risk of coronary heart disease associated with unfiltered coffee consumption. A recent study examining the relationship between coffee and risk of myocardial infarction incorporated a genetic polymorphism associated with a slower rate of caffeine metabolism and provides strong evidence that caffeine also affects risk of coronary heart disease. Several studies have reported a protective effect of moderate coffee consumption, which suggests that coffee contains other compounds that may be beneficial. SUMMARY: Diterpenes present in unfiltered coffee and caffeine each appear to increase risk of coronary heart disease. A lower risk of coronary heart disease among moderate coffee drinkers might be due to antioxidants found in coffee.",
+    "free": "",
+    "url": "https://doi.org/10.1097/mol.0b013e3280127b04",
+    "match": 1.0,
+    "key": "A recent study examining the relationship between coffee and risk of myocardial infarction incorporated a genetic polymorphism associated with a slower rate of caffeine metabolism and provides strong evidence that caffeine also affects risk of coronary heart disease.",
+    "n": 2
+   },
+   {
+    "title": "Coffee Consumption and the Incidence of Coronary Heart Disease",
+    "year": 1986,
+    "doi": "10.1056/nejm198610163151601",
+    "authors": [
+     "Andrea Z. LaCroix",
+     "Lucy A. Mead",
+     "Kung‐Yee Liang",
+     "Caroline Bedell Thomas",
+     "Thomas A. Pearson"
+    ],
+    "venue": "New England Journal of Medicine",
+    "kind": "article",
+    "cited": 203,
+    "retracted": false,
+    "abstract": "We conducted a prospective investigation of the effect of coffee consumption on coronary heart disease in 1130 male medical students who were followed for 19 to 35 years. Changes in coffee consumption and cigarette smoking during follow-up were examined in relation to the incidence of clinically evident coronary disease in comparisons of three measures of coffee intake--base-line intake, average intake, and most recent intake reported before the manifestation of coronary disease. Clinical evidence of coronary disease included myocardial infarction, angina, and sudden cardiac death. In separate analyses for each measure of coffee intake, the relative risks for men drinking five or more cups of coffee per day, as compared with nondrinkers, were approximately 2.80 for all three measures in the univariate analyses (maximum width of 95 percent confidence intervals, 1.27 to 6.51). After adjustment for age, current smoking, hypertension status, and base-line level of serum cholesterol, the estimated relative risk for men drinking five or more cups of coffee per day (using the most recent coffee intake measure), as compared with those drinking none, was 2.49 (maximum width of 95 percent confidence interval, 1.08 to 5.77). The association between coffee and coronary disease was strongest when the time between the reports of coffee intake and the coronary event was shortest. These findings support an independent, dose-responsive association of coffee consumption with clinically evident coronary heart disease, which is consistent with a twofold to threefold elevation in risk among heavy coffee drinkers.",
+    "free": "https://escholarship.org/content/qt8545x8jw/qt8545x8jw.pdf?t=pm3fqz",
+    "url": "https://doi.org/10.1056/nejm198610163151601",
+    "match": 1.0,
+    "key": "These findings support an independent, dose-responsive association of coffee consumption with clinically evident coronary heart disease, which is consistent with a twofold to threefold elevation in risk among heavy coffee drinkers.",
+    "n": 3
+   },
+   {
+    "title": "Coffee, tea and coronary heart disease",
+    "year": 1995,
+    "doi": "10.1097/00041433-199502000-00006",
+    "authors": [
+     "Dag Steinar Thelle"
+    ],
+    "venue": "Current Opinion in Lipidology",
+    "kind": "article",
+    "cited": 51,
+    "retracted": false,
+    "abstract": "The most likely cholesterol-raising factors in unfiltered coffee are kahweol and cafestol. Different brewing methods alter the concentrations of these diterpenes and have caused discrepant results in studies from different parts of the world. The effect of tea on the risk of coronary heart disease is much less clear but some studies have found a protective effect, possibly caused by flavonoids acting as antioxidants.",
+    "free": "",
+    "url": "https://doi.org/10.1097/00041433-199502000-00006",
+    "match": 1.0,
+    "key": "The effect of tea on the risk of coronary heart disease is much less clear but some studies have found a protective effect, possibly caused by flavonoids acting as antioxidants.",
+    "n": 4
+   },
+   {
+    "title": "Coffee Consumption and the Risk of Coronary Heart Disease and Death",
+    "year": 2000,
+    "doi": "10.1001/archinte.160.22.3393",
+    "authors": [
+     "Päivi Kleemola",
+     "Pekka J. Jousilahti",
+     "Pirjo Pietinen",
+     "Erkki A Vartiainen",
+     "Jaakko O. Tuomilehto"
+    ],
+    "venue": "Archives of Internal Medicine",
+    "kind": "article",
+    "cited": 199,
+    "retracted": false,
+    "abstract": "OBJECTIVES: To study prospectively the relation of coffee drinking with fatal and nonfatal coronary heart disease (CHD) and all-cause mortality and to perform a cross-sectional analysis at baseline on the association between coffee drinking and CHD risk factors, diagnosed diseases, self-reported symptoms, and use of medicines. METHODS: The study cohort consisted of 20 179 randomly selected eastern Finnish men and women aged 30 to 59 years who participated in a cross-sectional risk factor survey in 1972, 1977, or 1982. Habitual coffee drinking, health behavior, major known CHD risk factors, and medical history were assessed at the baseline examination. Each subject was followed up for 10 years after the survey using the national hospital discharge and death registers. Multivariate analyses were performed by using the Cox proportional hazards model. RESULTS: In men, the risk of nonfatal myocardial infarction was not associated with coffee drinking. The age-adjusted association of coffee drinking was J shaped with CHD mortality and U shaped with all-cause mortality. The highest CHD mortality was found among those who did not drink coffee at all (multivariate adjusted). Also, in women, all-cause mortality decreased by increasing coffee drinking. The prevalence of smoking and the mean level of serum cholesterol increased with increasing coffee drinking. Non-coffee drinkers more often reported a history of various diseases and symptoms, and they also more frequently used several drugs compared with coffee drinkers. CONCLUSIONS: Coffee drinking does not increase the risk of CHD or death. In men, slightly increased mortality from CHD and all causes in heavy coffee drinkers is largely explained by the effects of smoking and a high serum cholesterol level. Arch Intern Med. 2000;160:3393-3400.",
+    "free": "",
+    "url": "https://doi.org/10.1001/archinte.160.22.3393",
+    "match": 1.0,
+    "key": "In men, slightly increased mortality from CHD and all causes in heavy coffee drinkers is largely explained by the effects of smoking and a high serum cholesterol level.",
+    "n": 5
+   },
+   {
+    "title": "Coffee Drinking and Death Due to Coronary Heart Disease",
+    "year": 1976,
+    "doi": "10.1056/nejm197603182941203",
+    "authors": [
+     "Charles H. Hennekens",
+     "Margaret E. Drolette",
+     "Mary Jane Jesse",
+     "John E. Davies",
+     "George B. Hutchison"
+    ],
+    "venue": "New England Journal of Medicine",
+    "kind": "article",
+    "cited": 102,
+    "retracted": false,
+    "abstract": "For a series of 649 patients who died of coronary heart disease within 24 hours of onset of symptoms, and an equal number of neighborhood controls, information was obtained on a large number of variables, including coffee consumption. An analysis using multivariate risk scores to control for all available variables yields a maximum likelihood estimate of the risk ratio associated with coffee drinking of 1.1 (95 per cent two-sided confidence limits, 0.8 to 1.6). The estimate of the risk ratio depends somewhat on the number and nature of variables controlled for in the analysis. Overall, our findings, limited to low-risk and middle-risk patients, suggest that the risk, if any, of death from coronary heart disease associated with coffee drinking is small.",
+    "free": "",
+    "url": "https://doi.org/10.1056/nejm197603182941203",
+    "match": 1.0,
+    "key": "Overall, our findings, limited to low-risk and middle-risk patients, suggest that the risk, if any, of death from coronary heart disease associated with coffee drinking is small.",
+    "n": 6
+   },
+   {
+    "title": "Habitual Coffee Consumption and Risk of Heart Failure: A Dose-Response Meta-Analysis",
+    "year": 2012,
+    "doi": "10.1161/circheartfailure.112.967299",
+    "authors": [
+     "Elizabeth Mostofsky",
+     "Megan S. Rice",
+     "Emily B. Levitan",
+     "Murray A. Mittleman"
+    ],
+    "venue": "Circulation: Heart Failure",
+    "kind": "article",
+    "cited": 229,
+    "retracted": false,
+    "abstract": "BACKGROUND: There have been discrepant findings on the association between coffee consumption and risk of incident heart failure. METHODS AND RESULTS: We conducted a systematic review and a dose-response meta-analysis of prospective studies that assessed the relationship between habitual coffee consumption and the risk of heart failure. We searched electronic databases (MEDLINE, Embase, and CINAHL) from January 1966 through December 2011, with the use of a standardized protocol. Eligible studies were prospective cohort studies that examined the association of coffee consumption with incident heart failure. Five independent prospective studies of coffee consumption and heart failure risk, including 6522 heart failure events and 140 220 participants, were included in the meta-analysis. We observed a statistically significant J-shaped relationship between coffee and heart failure. Compared with no consumption, the strongest inverse association was seen for 4 servings/day and a potentially higher risk at higher levels of consumption. There was no evidence that the relationship between coffee and heart failure risk varied by sex or by baseline history of myocardial infarction or diabetes. CONCLUSIONS: Moderate coffee consumption is inversely associated with risk of heart failure, with the largest inverse association observed for consumption of 4 servings per day.",
+    "free": "http://europepmc.org/articles/PMC3425948",
+    "url": "https://doi.org/10.1161/circheartfailure.112.967299",
+    "match": 1.0,
+    "key": "CONCLUSIONS: Moderate coffee consumption is inversely associated with risk of heart failure, with the largest inverse association observed for consumption of 4 servings per day.",
+    "n": 7
+   },
+   {
+    "title": "Is coffee good for your heart?",
+    "year": 2026,
+    "doi": "10.5281/zenodo.22101962",
+    "authors": [
+     "Diana Chiang"
+    ],
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "Coffee is one of the most widely consumed and studied beverages on the planet, and yet the answer is still not as simple. A review article in the European Heart Journal brought together decades of research on coffee and heart health. The Small Print brings you here the evidence, broken down into what we can say and what we can't. The Small Print is an independent editorial project. This content does not represent the position of any institution.",
+    "free": "https://zenodo.org/records/22101963/files/Is%20coffee%20good%20for%20your%20heart%3F%20%C2%B7%20The%20Small%20Print.pdf",
+    "url": "https://doi.org/10.5281/zenodo.22101962",
+    "match": 1.0,
+    "key": "A review article in the European Heart Journal brought together decades of research on coffee and heart health.",
+    "n": 8
+   },
+   {
+    "title": "Coffee, Alcohol and Risk of Coronary Heart Disease among Japanese Men Living in Hawaii",
+    "year": 1977,
+    "doi": "10.1056/nejm197708252970801",
+    "authors": [
+     "Katsuhiko Yano",
+     "George G. Rhoads",
+     "Abraham Kagan"
+    ],
+    "venue": "New England Journal of Medicine",
+    "kind": "article",
+    "cited": 560,
+    "retracted": false,
+    "abstract": "We examined the relation of coffee and alcohol consumption to the risk of coronary heart disease during a six-year period in a cohort of 7705 Japanese men living in Hawaii. The analysis was based on 294 new cases of coronary heart disease. There was a positive association between coffee intake and risk, but it became statistically insignificant when cigarette smoking was taken into account. There was a strong negative association between moderate alcohol consumption (up to 60 ml per day), mainly from beer, and the risk of nonfatal myocardial infarction and death from coronary heart disease. This association remained significant in multivariate analysis, taking into account smoking and other risk factors. The correlation of alcohol consumption with the level of alpha cholesterol (positive) and beta cholesterol (negative) may partly account for the observed negative association between alcohol and coronary heart disease.",
+    "free": "",
+    "url": "https://doi.org/10.1056/nejm197708252970801",
+    "match": 1.0,
+    "key": "This association remained significant in multivariate analysis, taking into account smoking and other risk factors.",
+    "n": 9
+   },
+   {
+    "title": "The Coffee Heart.",
+    "year": 1902,
+    "doi": "",
+    "authors": [],
+    "venue": "PubMed Central",
+    "kind": "article",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "",
+    "free": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9615879/pdf/",
+    "url": "https://openalex.org/W4360803655",
+    "match": 1.0,
+    "key": "",
+    "n": 10
+   },
+   {
+    "title": "Coffee Consumption and Coronary Heart Disease in Men and Women: A Prospective Cohort Study",
+    "year": 2006,
+    "doi": "10.1161/circulationaha.105.598664",
+    "authors": [
+     "Esther López‐García",
+     "Rob M. van Dam",
+     "Walter Churchill Willett",
+     "Eric B. Rimm",
+     "JoAnn Elisabeth Manson",
+     "Meir J. Stampfer",
+     "Kathryn M. Rexrode",
+     "Frank B. Hu"
+    ],
+    "venue": "Circulation",
+    "kind": "article",
+    "cited": 250,
+    "retracted": false,
+    "abstract": "BACKGROUND: We examined the association between long-term habitual coffee consumption and risk of coronary heart disease (CHD). METHODS AND RESULTS: We performed a prospective cohort study with 44,005 men and 84,488 women without history of cardiovascular disease or cancer. Coffee consumption was first assessed in 1986 for men and in 1980 for women and then repeatedly every 2 to 4 years; the follow-up continued through 2000. We documented 2173 incident cases of coronary heart disease (1449 nonfatal myocardial infarctions and 724 fatal cases of CHD) among men and 2254 cases (1561 nonfatal myocardial infarctions and 693 fatal cases of CHD) among women. Among men, after adjustment for age, smoking, and other CHD risk factors, the relative risks (RRs) of CHD across categories of cumulative coffee consumption ( or =6 cups/d) were 1.0, 1.04 (95% confidence interval 0.91 to 1.17), 1.02 (0.91 to 1.15), 0.97 (0.86 to 1.11), 1.07 (0.88 to 1.31), and 0.72 (0.49 to 1.07; P for trend=0.41); among women, the RRs were 1.0, 0.97 (0.83 to 1.14), 1.02 (0.90 to 1.17), 0.84 (0.74 to 0.97), 0.99 (0.83 to 1.17), and 0.87 (0.68 to 1.11; P for trend=0.08). Stratification by smoking status, alcohol consumption, history of type 2 diabetes mellitus, and body mass index gave similar results. Similarly, we found no effect when the most recent coffee consumption was examined. RRs for quintiles of caffeine intake varied from 0.97 (0.84 to 1.10) in the second quintile to 0.97 (0.84 to 1.11) in the highest quintile (P for trend=0.82) in men and from 1.02 (0.90 to 1.16) to 0.97 (0.85 to 1.11; P for trend=0.37) in women. CONCLUSIONS: These data do not provide any evidence that coffee consumption increases the risk of CHD.",
+    "free": "",
+    "url": "https://doi.org/10.1161/circulationaha.105.598664",
+    "match": 1.0,
+    "key": "Similarly, we found no effect when the most recent coffee consumption was examined.",
+    "n": 11
+   },
+   {
+    "title": "Coffee Intake and Heart Failure",
+    "year": 2018,
+    "doi": "10.34626/5e74-cf58",
+    "authors": [
+     "Maria Victoria Vaz Da Rocha Paes de Faria"
+    ],
+    "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)",
+    "kind": "dissertation",
+    "cited": 0,
+    "retracted": false,
+    "abstract": "Coffee% is% one% of% the% most% popular% beverages% of% all% time.%Consumed% worldwide% in% many% different% forms,%the%beverage%consists%of%a%mixture%containing%more%than%1000%chemical%compounds%such%as% caffeine,% chlorogenic% acids,% melanoidins% and% the% diterpenes% kahweol% and% cafestol.%Heart% failure% prevalence% is% significant% and% is%described% as% a% global% burden.%Potential%relationship% between% coffee% consumption%and%risk%of%cardiovascular%diseases,%specific%cardiovascular%and%all@cause%mortality%has% been%studied%in%the%past,%with%conflicting%results.%Studies%regarding%safety%of%coffee%consumption%in%patients%with%established%heart%failure%are%lacking.%For%the%clinical%and%public%health%importance,%we%find% relevant% to% question% the% impact% of% coffee% consumption% on% such% a% vulnerable% population.%Through%literature%revision,%the%purpose%of%the%present%paper%is%to%determine%whether%coffee%intake% in%heart%failure%patients%proves%itself%harmful%or%not.%Potential%adverse%effects%on%blood%pressure%and% peripheral% vascular% resistance% seem% to% be% counteracted% by% polyphenols% and% compounds% with% antioxidant% capacity% present% in% coffee.%Additionally,% coffee% does% not% seem% to% trigger% arrhythmia% in% heart% failure% patients% with% systolic% dysfunction.%Within% low% to% moderate% amounts,% coffee% does% not% seem%to%be%harmful%in%heart%failure,%although%it%seems%reasonable%to%discourage%coffee%in%those%who% exhibit%adverse%effects%after%intake.%% %",
+    "free": "https://repositorio-aberto.up.pt/bitstream/10216/112344/2/270106.pdf",
+    "url": "https://doi.org/10.34626/5e74-cf58",
+    "match": 1.0,
+    "key": "",
+    "n": 12
+   }
+  ],
+  "facts": {
+   "count": 12,
+   "first": 1902,
+   "last": 2026,
+   "reviews": 2,
+   "retracted": 0,
+   "abstracts": 11
+  },
+  "summary": {
+   "answer": "The abstracts do not give a single answer. Most of the large studies found no link between coffee and heart disease, but one study found higher risk in heavy drinkers and a review points to specific compounds in unfiltered coffee, so the evidence is mixed and not conclusive.",
+   "points": [
+    {
+     "text": "Several large studies found no link between coffee and coronary heart disease.",
+     "kind": "agree",
+     "sources": [
+      {
+       "n": 1,
+       "quote": "There is no association between coffee consumption and the occurrence of coronary heart disease."
+      },
+      {
+       "n": 11,
+       "quote": "These data do not provide any evidence that coffee consumption increases the risk of CHD."
+      }
+     ]
+    },
+    {
+     "text": "One study of male medical students found that heavy coffee drinkers had about twice the risk, which conflicts with the studies finding no link.",
+     "kind": "differ",
+     "sources": [
+      {
+       "n": 3,
+       "quote": "the estimated relative risk for men drinking five or more cups of coffee per day"
+      },
+      {
+       "n": 1,
+       "quote": "There is no association between coffee consumption and the occurrence of coronary heart disease."
+      }
+     ]
+    },
+    {
+     "text": "In a Hawaii cohort, the link between coffee and heart risk disappeared once smoking was taken into account, so smoking may explain part of the earlier signal.",
+     "kind": "differ",
+     "sources": [
+      {
+       "n": 9,
+       "quote": "There was a positive association between coffee intake and risk, but it became statistically insignificant when cigarette smoking was taken into account."
+      }
+     ]
+    },
+    {
+     "text": "Unfiltered coffee contains compounds that raise cholesterol, and caffeine may also add risk, according to a review.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 4,
+       "quote": "The most likely cholesterol-raising factors in unfiltered coffee are kahweol and cafestol"
+      },
+      {
+       "n": 2,
+       "quote": "Diterpenes present in unfiltered coffee and caffeine each appear to increase risk of coronary heart disease."
+      }
+     ]
+    },
+    {
+     "text": "The abstracts themselves say the results are limited: the reviews call the findings inconclusive, and the risk estimates depend on which factors were controlled for.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 2,
+       "quote": "Studies examining the association between coffee consumption and coronary heart disease have been inconclusive."
+      },
+      {
+       "n": 6,
+       "quote": "The estimate of the risk ratio depends somewhat on the number and nature of variables controlled for in the analysis."
+      }
+     ]
+    }
+   ],
+   "dropped": 0
+  },
+  "saved": "1 January 2027"
+ },
+ "Does screen time harm children's sleep?": {
+  "question": "Does screen time harm children's sleep?",
+  "searched": "screen time harm children sleep",
+  "where": "OpenAlex",
+  "papers": [
+   {
+    "title": "Touch Screen Device Usage and its Effect on Sleep among Young Children: Do Parents Delude Younger Generation Deliberately? Time to Ruminate and Impede this Technological Harm",
+    "year": 2022,
+    "doi": "10.4103/ijcm.ijcm_1065_21",
+    "authors": [
+     "Hepsi Bai Joseph",
+     "K. Sandhiya",
+     "Asha Prabhakar Shetty"
+    ],
+    "venue": "Indian Journal of Community Medicine",
+    "kind": "article",
+    "cited": 5,
+    "retracted": false,
+    "abstract": "Context: The American Academy of Pediatrics had recommended that children younger than 2 years should avoid digital media. However, in the Indian context, it was less explored. Aims: The study aimed to determine the relationship between touch screen device (TSD) usage and sleep of infants, toddlers. Methodology: Using a cross-sectional design, 76 parents of infants and toddlers attending well-baby clinic of a tertiary care hospital in Eastern India were approached, and 57 parents who fulfilled the eligibility criteria were selected using a nonprobability convenient sampling technique. Data were collected using a pretested validated tool including TSD usage pattern, the brief infant sleep questionnaire. Descriptive statistics and Pearson correlation were used to analyze the data. Results: The mean age of TSD usage was 15.6 ± 5.8 months with a mean duration of 65 ± 9.6 min/day. Mothers (51%) reported circumstances to offer TSD was feeding the child. There was a significant negative relationship between night sleep and TSD usage among children (r = -0.35, P < 0.01). Conclusions: TSD usage time significantly affects the nighttime duration of sleep of infants and toddlers. Parents to be educated on proper usage and ill effects of TSD to prevent sleep issues.",
+    "free": "https://doi.org/10.4103/ijcm.ijcm_1065_21",
+    "url": "https://doi.org/10.4103/ijcm.ijcm_1065_21",
+    "match": 1.0,
+    "key": "There was a significant negative relationship between night sleep and TSD usage among children (r = -0.35, P < 0.01).",
+    "n": 1
+   },
+   {
+    "title": "Screen time and early adolescent mental health, academic, and social outcomes in 9- and 10- year old children: Utilizing the Adolescent Brain Cognitive Development ℠ (ABCD) Study",
+    "year": 2021,
+    "doi": "10.1371/journal.pone.0256591",
+    "authors": [
+     "Katie N. Paulich",
+     "J. Megan Ross",
+     "Jeffrey M. Lessem",
+     "John K. Hewitt"
+    ],
+    "venue": "PLoS ONE",
+    "kind": "article",
+    "cited": 322,
+    "retracted": false,
+    "abstract": "In a technology-driven society, screens are being used more than ever. The high rate of electronic media use among children and adolescents begs the question: is screen time harming our youth? The current study draws from a nationwide sample of 11,875 participants in the United States, aged 9 to 10 years, from the Adolescent Brain Cognitive Development Study (ABCD Study®). We investigate relationships between screen time and mental health, behavioral problems, academic performance, sleep habits, and peer relationships by conducting a series of correlation and regression analyses, controlling for SES and race/ethnicity. We find that more screen time is moderately associated with worse mental health, increased behavioral problems, decreased academic performance, and poorer sleep, but heightened quality of peer relationships. However, effect sizes associated with screen time and the various outcomes were modest; SES was more strongly associated with each outcome measure. Our analyses do not establish causality and the small effect sizes observed suggest that increased screen time is unlikely to be directly harmful to 9-and-10-year-old children.",
+    "free": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0256591&type=printable",
+    "url": "https://doi.org/10.1371/journal.pone.0256591",
+    "match": 1.0,
+    "key": "Our analyses do not establish causality and the small effect sizes observed suggest that increased screen time is unlikely to be directly harmful to 9-and-10-year-old children.",
+    "n": 2
+   },
+   {
+    "title": "Effects of Excessive Screen Time on Child Development: An Updated Review and Strategies for Management",
+    "year": 2023,
+    "doi": "10.7759/cureus.40608",
+    "authors": [
+     "Sudheer Kumar Muppalla",
+     "Sravya Vuppalapati",
+     "Apeksha Reddy Pulliahgaru",
+     "Himabindu Sreenivasulu"
+    ],
+    "venue": "Cureus",
+    "kind": "review",
+    "cited": 874,
+    "retracted": false,
+    "abstract": "Children's heavy reliance on screen media has raised serious public health issues since it might harm their cognitive, linguistic, and social-emotional growth. This study examines the effects of screen time on many developmental domains and covers management and limitation techniques for kids' screen usage. Screen media has a wide range of cognitive consequences, with both beneficial and detrimental effects noted. Screens can improve education and learning; however, too much time spent in front of a screen and multitasking with other media has been related to worse executive functioning and academic performance. As screen time reduces the amount and quality of interactions between children and their caregivers, it can also have an impact on language development. Contextual elements like co-viewing and topic appropriateness are key in determining how language development is impacted. Additionally, excessive screen usage has detrimental effects on social and emotional growth, including a rise in the likelihood of obesity, sleep disorders, and mental health conditions including depression and anxiety. It can obstruct the ability to interpret emotions, fuel aggressive conduct, and harm one's psychological health in general. Setting boundaries, utilizing parental controls, and demonstrating good screen behavior are all techniques that parents may use to manage children's screen usage. We can reduce the possible negative impacts of excessive screen time and promote children's healthy development and well-being by increasing knowledge and encouraging alternative activities that stimulate development.",
+    "free": "https://assets.cureus.com/uploads/review_article/pdf/162175/20230619-17910-1m8t9sm.pdf",
+    "url": "https://doi.org/10.7759/cureus.40608",
+    "match": 1.0,
+    "key": "We can reduce the possible negative impacts of excessive screen time and promote children's healthy development and well-being by increasing knowledge and encouraging alternative activities that stimulate development.",
+    "n": 3
+   },
+   {
+    "title": "Effects of Screen Time on Children's Brain Development: A Scoping Review",
+    "year": 2023,
+    "doi": "10.56031/2576-215x.1052",
+    "authors": [
+     "Niloofar Jannesar",
+     "Todd E. Davenport",
+     "Lindsay Gietzen"
+    ],
+    "venue": "Pacific Journal of Health",
+    "kind": "article",
+    "cited": 14,
+    "retracted": false,
+    "abstract": "In this scoping review, the effects of screen time on cognitive, linguistic, and social-emotional development in children were studied by examining peer-reviewed articles published between 2018 and 2023. A total of 17 peer-reviewed articles were used in the study. The research reported that screen media provide a learning avenue, though it could be detrimental when children spend their time watching more than appropriate screen media. Furthermore, the study indicated that excessive screen media use may harm children’s executive function, which affects academic performance and language development. Related studies have also shown a correlation between excess screen use and problems like obesity, sleep disturbances as well as emotional challenges underscoring the importance of responsible screen practices and parental support. The study also contributes to what parents and educators should do to enable good screen habits in children and further research needs.",
+    "free": "https://scholarlycommons.pacific.edu/cgi/viewcontent.cgi?article=1052&context=pjh",
+    "url": "https://doi.org/10.56031/2576-215x.1052",
+    "match": 1.0,
+    "key": "The study also contributes to what parents and educators should do to enable good screen habits in children and further research needs.",
+    "n": 4
+   },
+   {
+    "title": "Effects of screentime on the health and well-being of children and adolescents: a systematic review of reviews",
+    "year": 2019,
+    "doi": "10.1136/bmjopen-2018-023191",
+    "authors": [
+     "Neza Stiglic",
+     "Russell Viner"
+    ],
+    "venue": "BMJ Open",
+    "kind": "review",
+    "cited": 1933,
+    "retracted": false,
+    "abstract": "OBJECTIVES: To systematically examine the evidence of harms and benefits relating to time spent on screens for children and young people's (CYP) health and well-being, to inform policy. METHODS: Systematic review of reviews undertaken to answer the question 'What is the evidence for health and well-being effects of screentime in children and adolescents (CYP)?' Electronic databases were searched for systematic reviews in February 2018. Eligible reviews reported associations between time on screens (screentime; any type) and any health/well-being outcome in CYP. Quality of reviews was assessed and strength of evidence across reviews evaluated. RESULTS: 13 reviews were identified (1 high quality, 9 medium and 3 low quality). 6 addressed body composition; 3 diet/energy intake; 7 mental health; 4 cardiovascular risk; 4 for fitness; 3 for sleep; 1 pain; 1 asthma. We found moderately strong evidence for associations between screentime and greater obesity/adiposity and higher depressive symptoms; moderate evidence for an association between screentime and higher energy intake, less healthy diet quality and poorer quality of life. There was weak evidence for associations of screentime with behaviour problems, anxiety, hyperactivity and inattention, poorer self-esteem, poorer well-being and poorer psychosocial health, metabolic syndrome, poorer cardiorespiratory fitness, poorer cognitive development and lower educational attainments and poor sleep outcomes. There was no or insufficient evidence for an association of screentime with eating disorders or suicidal ideation, individual cardiovascular risk factors, asthma prevalence or pain. Evidence for threshold effects was weak. We found weak evidence that small amounts of daily screen use is not harmful and may have some benefits. CONCLUSIONS: There is evidence that higher levels of screentime is associated with a variety of health harms for CYP, with evidence strongest for adiposity, unhealthy diet, depressive symptoms and quality of life. Evidence to guide policy on safe CYP screentime exposure is limited. PROSPERO REGISTRATION NUMBER: CRD42018089483.",
+    "free": "https://doi.org/10.1136/bmjopen-2018-023191",
+    "url": "https://doi.org/10.1136/bmjopen-2018-023191",
+    "match": 1.0,
+    "key": "CONCLUSIONS: There is evidence that higher levels of screentime is associated with a variety of health harms for CYP, with evidence strongest for adiposity, unhealthy diet, depressive symptoms and quality of life.",
+    "n": 5
+   },
+   {
+    "title": "The Impact of Excessive Screen Time on the Development of Children",
+    "year": 2025,
+    "doi": "10.22161/ijels.103.43",
+    "authors": [
+     "D. Geetha. D. Geetha."
+    ],
+    "venue": "International Journal of English Literature and Social Sciences",
+    "kind": "article",
+    "cited": 2,
+    "retracted": false,
+    "abstract": "This article reviews the effects of excessive screen time on the development of children. Concerns have been raised about the harm that prolonged screen exposure may cause to their physical, mental, and emotional well-being. The article explores both the benefits and drawbacks of excessive screen time, highlighting health issues such as obesity, disrupted sleep patterns, and reduced physical activity. Studies also suggest that too much screen time can negatively affect cognitive development, impacting academic performance, memory, and attention. In addition, increased screen time is linked to emotional and social challenges, including heightened risks of anxiety and depression, as well as a decrease in social skills. While digital media can offer educational benefits, excessive screen use often leads to fewer in-person interactions, hindering the development of essential social and communication skills. The article emphasi0ses the need to set reasonable screen time limits and encourage alternative activities to support balanced development and overall well-being in children.",
+    "free": "https://ijels.com/upload_document/issue_files/43IJELS-105202564-TheImpact.pdf",
+    "url": "https://doi.org/10.22161/ijels.103.43",
+    "match": 1.0,
+    "key": "In addition, increased screen time is linked to emotional and social challenges, including heightened risks of anxiety and depression, as well as a decrease in social skills.",
+    "n": 6
+   },
+   {
+    "title": "Watching the watchers: assessing the nature and extent of children’s screen time using wearable cameras",
+    "year": 2023,
+    "doi": "10.26635/6965.6023",
+    "authors": [
+     "Louise N. Signal",
+     "Belinda Lowe",
+     "Moira Smith",
+     "Richard Jaine",
+     "James Stanley",
+     "Ryan Gage"
+    ],
+    "venue": "New Zealand Medical Journal",
+    "kind": "article",
+    "cited": 20,
+    "retracted": false,
+    "abstract": "AIM: Children's screen use has increased rapidly in recent years, yet little is known about this use in real-time due to reliance on self-report or proxy data sources. Screens provide benefits such as educational content and social connection, but also pose health risks including obesity, depression, poor sleep and poor cognitive performance. In this cross-sectional observational study, we aimed to determine the nature and extent of children's after-school screen time using wearable cameras. METHOD: Children aged 11-13 years took part in the New Zealand Kids'Cam project in 2014/2015. Each child wore a camera that passively captured images of their surroundings every 7 seconds. Images from 108 children were manually coded. RESULTS: Children spent over a third of their time on screens, including over half their time after 8pm. Television accounted for the highest proportion of screen time (42.4%), followed by computers (32.0%), mobile devices (13.0%) and tablets (12.6%). Approximately 10% of children's screen time involved multiple screen use. CONCLUSION: Guidelines are needed to promote healthy screen time behaviour among children. Further research is also needed to monitor the impact of screens on children's wellbeing, including any socio-demographic differences, and to identify innovations to protect children from harm in the online space.",
+    "free": "https://nzmj.org.nz/media/pages/journal/vol-136-no-1578/watching-the-watchers-assessing-the-nature-and-extent-of-childrens-screen-time-using-wearable-cameras/9a45b2c0f0-1696477063/watching-the-watchers-assessing-the-nature-and-extent-of-childrens-screen-time-using-wearable-cameras.pdf",
+    "url": "https://doi.org/10.26635/6965.6023",
+    "match": 1.0,
+    "key": "AIM: Children's screen use has increased rapidly in recent years, yet little is known about this use in real-time due to reliance on self-report or proxy data sources.",
+    "n": 7
+   },
+   {
+    "title": "Impact of the COVID-19 virus outbreak on movement and play behaviours of Canadian children and youth: a national survey",
+    "year": 2020,
+    "doi": "10.1186/s12966-020-00987-8",
+    "authors": [
+     "Sarah A. Moore",
+     "Guy E. J. Faulkner",
+     "Ryan E. Rhodes",
+     "Mariana J. Brussoni",
+     "Tala Chulak-Bozzer",
+     "Leah J. Ferguson",
+     "Raktim Mitra",
+     "Norm O’Reilly",
+     "John C. Spence",
+     "Leigh M. Vanderloo",
+     "Mark Stephen Tremblay"
+    ],
+    "venue": "International Journal of Behavioral Nutrition and Physical Activity",
+    "kind": "article",
+    "cited": 1376,
+    "retracted": false,
+    "abstract": "BACKGROUND: Healthy childhood development is fostered through sufficient physical activity (PA; including time outdoors), limiting sedentary behaviours (SB), and adequate sleep; collectively known as movement behaviours. Though the COVID-19 virus outbreak has changed the daily lives of children and youth, it is unknown to what extent related restrictions may compromise the ability to play and meet movement behaviour recommendations. This secondary data analysis examined the immediate impacts of COVID-19 restrictions on movement and play behaviours in children and youth. METHODS: A national sample of Canadian parents (n = 1472) of children (5-11 years) or youth (12-17 years) (54% girls) completed an online survey that assessed immediate changes in child movement and play behaviours during the COVID-19 outbreak. Behaviours included PA and play, SB, and sleep. Family demographics and parental factors that may influence movement behaviours were assessed. Correlations between behaviours and demographic and parental factors were determined. For open-ended questions, word frequency distributions were reported. RESULTS: Only 4.8% (2.8% girls, 6.5% boys) of children and 0.6% (0.8% girls, 0.5% boys) of youth were meeting combined movement behaviour guidelines during COVID-19 restrictions. Children and youth had lower PA levels, less outside time, higher SB (including leisure screen time), and more sleep during the outbreak. Parental encouragement and support, parental engagement in PA, and family dog ownership were positively associated with healthy movement behaviours. Although families spent less time in PA and more time in SB, several parents reported adopting new hobbies or accessing new resources. CONCLUSIONS: This study provides evidence of immediate collateral consequences of the COVID-19 outbreak, demonstrating an adverse impact on the movement and play behaviours of Canadian children and youth. These findings can guide efforts to preserve and promote child health during the COVID-19 outbreak and crisis recovery period, and to inform strategies to mitigate potential harm during future pandemics.",
+    "free": "https://ijbnpa.biomedcentral.com/counter/pdf/10.1186/s12966-020-00987-8",
+    "url": "https://doi.org/10.1186/s12966-020-00987-8",
+    "match": 1.0,
+    "key": "These findings can guide efforts to preserve and promote child health during the COVID-19 outbreak and crisis recovery period, and to inform strategies to mitigate potential harm during future pandemics.",
+    "n": 8
+   },
+   {
+    "title": "Digital Media Use and Screen Time Exposure Among Youths: A Lifestyle-Based Public Health Concern",
+    "year": 2025,
+    "doi": "10.7759/cureus.88373",
+    "authors": [
+     "Muhammad I Khanani",
+     "Muhammad R Khan",
+     "Mohammed F Farooqi",
+     "Jawad Fazal",
+     "Zainul Aabideen",
+     "Najla Al Kuwaiti"
+    ],
+    "venue": "Cureus",
+    "kind": "review",
+    "cited": 49,
+    "retracted": false,
+    "abstract": "The pervasive rise of digital media and screen-based entertainment has transformed the developmental landscape for children and adolescents. The COVID-19 pandemic further amplified screen exposure, exacerbating public health concerns. While digital media offers educational, social, and recreational benefits, growing concerns have emerged regarding its adverse health outcomes. Several international guidelines recommend limited screen time particularly for children under five; however, adherence remains inconsistent. This review combines recent global data and research findings to examine the physical, mental, cognitive, developmental, and emotional health consequences of digital media use and excessive screen time among youth. Physical effects include increased risks of obesity, sleep disturbances, visual impairments, and musculoskeletal pain, particularly with prolonged sedentary behaviors. Mental health outcomes are equally concerning, with excessive screen exposure associated with depression, anxiety, low self-esteem, and, alarmingly, self-harm and suicidal tendencies. Screen time exceeding 2-4 hours per day is consistently linked with increased cognitive and developmental health risks, though the threshold for harm remains debated. Despite some potential benefits of high-quality, interactive content, the evidence highlights the need for balanced media use, age-appropriate limits, and active parental guidance. By integrating findings from international studies and public health recommendations, this review provides a comprehensive foundation for clinicians, educators, and policymakers to develop targeted strategies that promote healthier digital behaviors in children and adolescents.",
+    "free": "https://www.cureus.com/articles/391158-digital-media-use-and-screen-time-exposure-among-youths-a-lifestyle-based-public-health-concern.pdf",
+    "url": "https://doi.org/10.7759/cureus.88373",
+    "match": 1.0,
+    "key": "Screen time exceeding 2-4 hours per day is consistently linked with increased cognitive and developmental health risks, though the threshold for harm remains debated.",
+    "n": 9
+   },
+   {
+    "title": "Screen device use and common health problems in children and adolescents",
+    "year": 2022,
+    "doi": "10.15557/pipk.2022.0007",
+    "authors": [
+     "Diana Puzio",
+     "Iwona Makowska",
+     "Krystyna Rymarczyk"
+    ],
+    "venue": "Psychiatria i Psychologia Kliniczna",
+    "kind": "article",
+    "cited": 4,
+    "retracted": false,
+    "abstract": "Children are exposed to screen devices from early developmental stages and use them increasingly often as they grow. Screen time has reached unprecedented levels in paediatric population, raising concerns about whether it holds potential for harm. Additionally, a growing number of scholars suggest that different patterns of screen device use may be even more important for well-being than the duration of use itself. In this paper, we summarise the current state of the ongoing debate regarding common paediatric problems and their possible relationships with screen media use. Sleep disorders, obesity, musculoskeletal symptoms, vision problems, cognitive dysfunctions, as well as mood and behavioural disorders are discussed. Most evidence supporting the relationship between health problems and new technologies comes from cross-sectional studies that do not warrant inferences as to the direction of causality. Hence, our aim was to present various aspects of the discussed problems rather than to reach final conclusions. Currently, experts throughout the world agree that parents should guide, supervise and limit children’s screen time before the age of 5 years. As children grow, more adequate approach would be to provide guidance and help if needed. Regardless of age, following general principles for raising children in the digital era might prevent health complications.",
+    "free": "https://psychiatria.com.pl/artykul.php?a=1069",
+    "url": "https://doi.org/10.15557/pipk.2022.0007",
+    "match": 1.0,
+    "key": "Currently, experts throughout the world agree that parents should guide, supervise and limit children’s screen time before the age of 5 years.",
+    "n": 10
+   },
+   {
+    "title": "Internet Gaming Addiction in Children and Adolescents: A Narrative Review in the Context of Screen Time",
+    "year": 2026,
+    "doi": "10.7759/cureus.113441",
+    "authors": [
+     "Neena Sharma"
+    ],
+    "venue": "Cureus",
+    "kind": "review",
+    "cited": 1,
+    "retracted": false,
+    "abstract": "Internet gaming addiction in children and adolescents is an emerging clinical and public health concern within the broader context of increasing recreational screen exposure. Despite growing recognition of gaming disorder, uncertainty remains regarding its distinction from high recreational gaming, its relationship with screen time, and the most appropriate prevention and management strategies for pediatric populations. This narrative review aimed to synthesise evidence published between 2013 and 2026 on diagnostic concepts, epidemiological patterns, screen-time context, mental and physical health associations, and intervention approaches for problematic gaming in children and adolescents. Relevant literature was reviewed and organised into diagnostic, clinical, public health, and therapeutic domains. The conclusions were derived from qualitative narrative synthesis rather than pooled quantitative analysis. Current evidence indicates that gaming disorder should not be defined by screen-time duration alone, but by impaired control, persistence despite harm, prioritisation of gaming over essential activities, and functional impairment across academic, social, developmental, and family domains. Prevalence estimates vary because of differences in diagnostic criteria, assessment tools, cultural gaming practices, and study populations. Excessive gaming commonly overlaps with emotional symptoms, sleep disturbance, sedentary behaviour, reduced physical activity, academic difficulties, social withdrawal, and family conflict. Available evidence suggests potential benefit from multidimensional management involving validated assessment, cognitive behavioural strategies, relapse prevention, parental involvement, school-based digital literacy, structured offline activities, and coordinated pediatric mental health care. Screen-time reduction is important, but restriction alone is insufficient. Given the absence of formal evidence grading and risk-of-bias assessment, conclusions regarding intervention effectiveness should be interpreted cautiously. Pediatric gaming disorder requires impairment-based assessment and developmentally appropriate, family-supported intervention rather than simple screen-time control.",
+    "free": "https://doi.org/10.7759/cureus.113441",
+    "url": "https://doi.org/10.7759/cureus.113441",
+    "match": 1.0,
+    "key": "Excessive gaming commonly overlaps with emotional symptoms, sleep disturbance, sedentary behaviour, reduced physical activity, academic difficulties, social withdrawal, and family conflict.",
+    "n": 11
+   },
+   {
+    "title": "Prolonged use of Screens in Children and their Harm",
+    "year": 2023,
+    "doi": "10.34257/gjmrkvol23is6pg49",
+    "authors": [
+     "Luiz José da Rocha Neto",
+     "Mariana Isabel Alvim Costa",
+     "Isabella de Caux Saez Bragança Barros",
+     "Fernanda Ribeiro Gonçalves Bolina Batista",
+     "Gabriel Plazzi Mandacaru"
+    ],
+    "venue": "Global Journal of Medical Research",
+    "kind": "article",
+    "cited": 5,
+    "retracted": false,
+    "abstract": "The development of a child encompasses the definition, measurement, and assessment of the expected normal patterns at each growth stage corresponding to their age. The child's passivity in response to stimuli has wide-ranging effects on a variety of domains, including communication skills and, consequently, cognitive, motor, and social development. Additionally, excessive screen time has a negative impact on the sleep-wake cycle, which in turn affects learning capacity and attention, as well as the risk of heart disease and depression. The lack of outdoor activities is closely linked to the growing trend of remote learning, which has resulted in an increased substitution of these activities with online games and video apps. Additionally, the use of electronic devices for more than three hours daily is associated with the worsening of symptoms related to ADHD, anxiety, and parental stress. However, following the COVID-19p and emic and the wide spread adoption of remote learning, screen time has significantly increased, making parental control more challenging, while the absence of physical activities has been exacerbated during this period, potentially leading to future consequences.",
+    "free": "https://doi.org/10.34257/gjmrkvol23is6pg49",
+    "url": "https://doi.org/10.34257/gjmrkvol23is6pg49",
+    "match": 1.0,
+    "key": "However, following the COVID-19p and emic and the wide spread adoption of remote learning, screen time has significantly increased, making parental control more challenging, while the absence of physical activities has been exacerbated during this period, potentially leading to future consequences.",
+    "n": 12
+   }
+  ],
+  "facts": {
+   "count": 12,
+   "first": 2019,
+   "last": 2026,
+   "reviews": 5,
+   "retracted": 0,
+   "abstracts": 12
+  },
+  "summary": {
+   "answer": "The abstracts suggest that more screen time goes with poorer sleep in young children, and one small Indian study found a significant negative link for infants and toddlers. However, most of the evidence is cross-sectional, the effect sizes are modest, and one review rated the sleep evidence as weak, so they do not show that screen time causes sleep harm.",
+   "points": [
+    {
+     "text": "A study of 57 Indian infants and toddlers found that more touch-screen use was linked to less night-time sleep.",
+     "kind": "agree",
+     "sources": [
+      {
+       "n": 1,
+       "quote": "There was a significant negative relationship between night sleep and TSD usage among children (r = -0.35, P < 0.01)."
+      }
+     ]
+    },
+    {
+     "text": "A large US study of 9- and 10-year-olds found that more screen time was moderately associated with poorer sleep, among other outcomes.",
+     "kind": "agree",
+     "sources": [
+      {
+       "n": 2,
+       "quote": "We find that more screen time is moderately associated with worse mental health, increased behavioral problems, decreased academic performance, and poorer sleep"
+      }
+     ]
+    },
+    {
+     "text": "The US study concluded that screen time is unlikely to be directly harmful at these effect sizes, while another review states that excessive screen time has a negative impact on the sleep-wake cycle.",
+     "kind": "differ",
+     "sources": [
+      {
+       "n": 2,
+       "quote": "the small effect sizes observed suggest that increased screen time is unlikely to be directly harmful"
+      },
+      {
+       "n": 12,
+       "quote": "excessive screen time has a negative impact on the sleep-wake cycle, which in turn affects learning capacity"
+      }
+     ]
+    },
+    {
+     "text": "A systematic review of reviews found only weak evidence that screen time is linked to poor sleep, while the evidence for obesity and depression was stronger.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 5,
+       "quote": "poorer cognitive development and lower educational attainments and poor sleep outcomes"
+      }
+     ]
+    },
+    {
+     "text": "The large US study says its analyses do not establish causality, so the link with sleep may not be cause and effect.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 2,
+       "quote": "Our analyses do not establish causality and the small effect sizes observed suggest"
+      }
+     ]
+    },
+    {
+     "text": "Most of the research on screen use and child health problems, including sleep, comes from cross-sectional studies that cannot show which way the effect runs.",
+     "kind": "limit",
+     "sources": [
+      {
+       "n": 10,
+       "quote": "Most evidence supporting the relationship between health problems and new technologies comes from cross-sectional studies that do not warrant inferences as to the direction of causality."
+      }
+     ]
+    }
+   ],
+   "dropped": 0
+  },
+  "saved": "1 January 2027"
+ }
+}

@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"Parcelwren\",\"what_words\":\"emissions\",\"size_words\":\"25%\",\"valid\":true,\"scope\":\"all\",\"metric\":\"use\",\"direction\":\"down\",\"op\":\"eq\",\"percent\":\"25\"}", "usage": {"in": 637, "out": 47, "stop": "stop"}}

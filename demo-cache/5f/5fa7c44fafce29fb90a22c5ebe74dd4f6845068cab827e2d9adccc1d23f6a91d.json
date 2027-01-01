@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"Riverloom across its factories\",\"what_words\":\"water use\",\"size_words\":\"by 40%\",\"valid\":true,\"scope\":\"all\",\"metric\":\"use\",\"direction\":\"down\",\"op\":\"eq\",\"percent\":\"40\"}", "usage": {"in": 636, "out": 52, "stop": "stop"}}

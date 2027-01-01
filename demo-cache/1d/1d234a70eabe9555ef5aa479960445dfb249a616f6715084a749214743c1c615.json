@@ -1,0 +1,1 @@
+{"text": "{\"role\": \"measurement\", \"sites\": [], \"replaces\": [], \"cites\": [], \"readings\": [{\"quote\": \"900 kg CO2e\", \"value\": \"900\", \"unit\": \"kg CO2e\", \"what\": \"emissions\", \"site\": \"Valley\", \"kind\": \"use\", \"period\": 1, \"relation\": \"at_most\"}]}", "usage": {"in": 573, "out": 91, "stop": "stop"}}

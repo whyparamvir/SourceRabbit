@@ -1,0 +1,138 @@
+{
+ "sections": [
+  {
+   "title": "QuietShift: our synthetic newsroom test",
+   "text": "Fictional document packets from seven industries the system was not tuned on, where one changed word can change the answer. Answers come from separate brute-force code.",
+   "bars": [
+    {
+     "name": "SourceRabbit, held-out test",
+     "note": "Mistral Small, 768 headlines",
+     "value": 98.0,
+     "ci": [
+      97.0,
+      99.0
+     ],
+     "ours": true
+    }
+   ],
+   "notes": [
+    "No unsupported headline was approved.",
+    "846 headlines were planned. 78 were never answered because the API plan ran out. Counting those as wrong gives 89.0%.",
+    "We built this test, so it shows the method works as designed. It is not an independent ranking."
+   ]
+  },
+  {
+   "title": "Held-out, against the same model working alone",
+   "text": "The same 167 unseen headlines and the same model, Claude Haiku 5.5, for every method.",
+   "bars": [
+    {
+     "name": "Step-by-step reasoning",
+     "note": "Model decides",
+     "value": 98.8,
+     "ci": [
+      97.0,
+      100.0
+     ]
+    },
+    {
+     "name": "Model writes a program",
+     "note": "Program runs and decides",
+     "value": 98.2,
+     "ci": [
+      95.9,
+      100.0
+     ]
+    },
+    {
+     "name": "SourceRabbit",
+     "note": "Model reads, code decides",
+     "value": 92.2,
+     "ci": [
+      87.8,
+      96.0
+     ],
+     "ours": true
+    }
+   ],
+   "notes": [
+    "Here both other methods are more accurate than ours.",
+    "None approved an unsupported headline. 12 of our 13 misses fell back to not proven yet.",
+    "SourceRabbit was tuned with Mistral Small. What it adds here is a checkable trail: every reading, source and sum is shown."
+   ]
+  },
+  {
+   "title": "Against other methods, on the development set",
+   "text": "The same small model, documents and instructions for every method: 207 headlines from three industries.",
+   "bars": [
+    {
+     "name": "SourceRabbit",
+     "note": "Model reads, code decides",
+     "value": 99.0,
+     "ours": true
+    },
+    {
+     "name": "Step-by-step reasoning",
+     "note": "Model decides",
+     "value": 87.4
+    },
+    {
+     "name": "Model writes a program",
+     "note": "Program runs and decides",
+     "value": 81.2
+    },
+    {
+     "name": "Direct answer",
+     "note": "Model decides",
+     "value": 55.6
+    },
+    {
+     "name": "Counting agreeing documents",
+     "note": "Majority vote",
+     "value": 42.0
+    }
+   ],
+   "notes": [
+    "We tuned SourceRabbit on this set, so its score here is flattering. The other methods were not tuned.",
+    "The API plan ran out before the other methods could run on the held-out test.",
+    "Unsupported headlines approved: SourceRabbit 0%, step-by-step 5.4%, program 10.0%, direct 23.8%, counting 56.2%."
+   ]
+  },
+  {
+   "title": "TSVer: real claims checked by other researchers",
+   "text": "A published benchmark (EMNLP 2025) of real fact-checked claims about time-series data. Verdict accuracy on the original labels.",
+   "bars": [
+    {
+     "name": "Our method, Mistral Large 3",
+     "note": "232 of 280 claims",
+     "value": 73.3,
+     "ours": true
+    },
+    {
+     "name": "Published, Mistral Large 3",
+     "note": "Authors' method, 280 claims",
+     "value": 62.1
+    },
+    {
+     "name": "Our method, GLM-5.4",
+     "note": "280 claims",
+     "value": 72.9,
+     "ci": [
+      67.5,
+      77.9
+     ],
+     "ours": true
+    },
+    {
+     "name": "Published best",
+     "note": "Authors' method, Gemini 2.5 Pro",
+     "value": 63.6
+    }
+   ],
+   "notes": [
+    "On the same model we score about 11 points higher than the published result, but on 232 of the 280 claims. If every unanswered claim were wrong, we would score 60.7%.",
+    "With GLM-5.4 the authors' own method is close to ours: 73.0% against 77.4% on the 115 claims it finished. That gap could be chance (p = 0.36).",
+    "We compared with the scores in the paper. We have not searched for every later result, so we do not claim a record."
+   ]
+  }
+ ]
+}

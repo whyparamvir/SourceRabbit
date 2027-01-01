@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sourcerabbit
+    runtime: python
+    plan: free            # sleeps when idle. Use a paid plan while judging is open.
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: MISTRAL_API_KEY
+        sync: false       # typed into Render's dashboard, never stored in the repository
+      - key: FIRECRAWL_API_KEY
+        sync: false       # optional, needed to read web pages

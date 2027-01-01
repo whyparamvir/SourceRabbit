@@ -1,0 +1,1 @@
+{"text": "{\"role\":\"repeat\",\"sites\":[],\"replaces\":[],\"cites\":[\"S1\"],\"readings\":[{\"quote\":\"40%\",\"value\":\"40\",\"unit\":\"%\",\"what\":\"water use\",\"site\":\"\",\"kind\":\"use\",\"period\":null,\"relation\":\"exact\"}]}", "usage": {"in": 565, "out": 64, "stop": "stop"}}

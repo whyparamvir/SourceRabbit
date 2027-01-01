@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"Every Riverloom mill\",\"what_words\":\"water\",\"size_words\":\"less\",\"valid\":true,\"scope\":\"each\",\"metric\":\"use\",\"direction\":\"down\",\"op\":\"direction\",\"percent\":null}", "usage": {"in": 630, "out": 45, "stop": "stop"}}

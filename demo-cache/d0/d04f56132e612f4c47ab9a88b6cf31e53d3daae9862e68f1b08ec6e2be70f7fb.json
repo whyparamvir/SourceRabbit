@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"Parcelwren on its Coastal route\",\"what_words\":\"emissions per parcel\",\"size_words\":\"25%\",\"valid\":true,\"scope\":\"Coastal\",\"metric\":\"ratio\",\"direction\":\"down\",\"op\":\"eq\",\"percent\":\"25\"}", "usage": {"in": 642, "out": 55, "stop": "stop"}}

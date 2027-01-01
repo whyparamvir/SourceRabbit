@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SourceRabbit · Check it before you share it</title>
+<meta name="description" content="Check a claim against its documents, check a source, or research a question with quoted papers.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="site.css"></head>
+<body class="app">
+<aside id="side" aria-label="Projects">
+<a class="brand" href="/"><svg viewBox="0 0 42 42" width="34" height="34" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#2949d8"/><path fill="white" d="M8 32q0-9 10-13C3 9 10 2 21 17 16 1 27 1 26 17q8 1 10 9-1 4-9 5l-1 3H8Z"/><circle cx="29" cy="23" r="1.7" fill="#2949d8"/></svg>SourceRabbit</a>
+<button type="button" class="btn main wide" data-new>New project</button>
+<h2>Your projects</h2><ul id="mine"></ul>
+<h2>Examples</h2><ul id="examples"></ul>
+<p class="private">Projects are saved in this browser only. <a href="/results">How we tested it</a></p>
+</aside>
+<main>
+<header class="head"><button type="button" class="btn menu" data-menu aria-label="Show projects">Projects</button><div><h1 id="projectName"></h1></div><div id="projectTools"></div></header>
+<div class="views" role="tablist" aria-label="Project"><button type="button" role="tab" id="v-check" data-view="check" aria-controls="p-check">Check</button><button type="button" role="tab" id="v-sources" data-view="sources" aria-controls="p-sources">Sources</button><button type="button" role="tab" id="v-history" data-view="history" aria-controls="p-history">History</button></div>
+<section id="p-check" role="tabpanel" aria-labelledby="v-check">
+<div id="welcome" class="welcome"><h2>Check it before you share it</h2><p>Paste a claim, a link or a question. See what the evidence says and where it came from.</p></div>
+<form id="form" class="box">
+<div class="tabs" role="tablist" aria-label="What do you want to do?"><button type="button" role="tab" id="t-claim" data-mode="claim" aria-controls="result">Check a claim</button><button type="button" role="tab" id="t-source" data-mode="source" aria-controls="result">Check a source</button><button type="button" role="tab" id="t-research" data-mode="research" aria-controls="result">Research a question</button></div>
+<label class="sr" for="text" id="textLabel"></label><textarea id="text" rows="2" maxlength="600"></textarea>
+<div id="basis" class="basis"></div>
+<div class="act"><span class="hint" id="hint"></span><button class="go" id="go"></button></div>
+</form>
+<div class="tries" id="tries"></div><div id="stages"></div>
+<section id="result" role="tabpanel" aria-live="polite" tabindex="-1"></section>
+</section>
+<section id="p-sources" role="tabpanel" aria-labelledby="v-sources" hidden>
+<div class="bar"><div id="libTools"><label class="sr" for="filter">Search sources</label><input id="filter" type="search" placeholder="Search these sources"></div><button type="button" class="btn" data-pick>Add files</button><button type="button" class="btn main" data-add>Add a source</button></div>
+<div id="sourceList"></div></section>
+<section id="p-history" role="tabpanel" aria-labelledby="v-history" hidden><div class="bar" id="histTools"><button type="button" class="btn" data-copy="project">Copy project summary</button></div><div id="historyList"></div></section>
+<input type="file" id="pick" class="sr" multiple accept=".txt,.md,.csv,.tsv,text/plain,text/csv" tabindex="-1" aria-label="Choose files">
+<footer><p>AI reads. Code checks the numbers and the quotes. You decide.</p><p><a href="/case">Change the numbers in our example</a></p></footer>
+</main>
+<div id="toast" role="status"></div>
+<script src="site.js"></script>
+</body></html>

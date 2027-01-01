@@ -1,0 +1,1 @@
+20016 {'contradicted': 9767, 'unknown': 9034, 'supported': 1215} disagreements 0 Counter() witness pairs [583, 901]

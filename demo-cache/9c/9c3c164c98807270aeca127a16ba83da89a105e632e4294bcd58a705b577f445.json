@@ -1,0 +1,1 @@
+{"text": "{\"who_words\":\"Riverloom\",\"what_words\":\"water per metre of cloth\",\"size_words\":\"40% less\",\"valid\":true,\"scope\":\"Riverloom\",\"metric\":\"ratio\",\"direction\":\"down\",\"op\":\"eq\",\"percent\":\"40\"}", "usage": {"in": 636, "out": 53, "stop": "stop"}}
