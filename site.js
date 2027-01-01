@@ -3,10 +3,10 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const link = u => /^https?:\/\//.test(u || '') ? esc(u) : '#';
 const ICON = {
-  good: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0d7350"/><path d="m7 12.5 3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  bad: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#b02a23"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
-  warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c47a00"/><path d="M12 6.8v6.4m0 3.6v.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
-  info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2949d8"/><path d="M12 11v6m0-9.6v.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  good: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1z" fill="#1b45d7"/><path d="m7 12.5 3.3 3.3L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  bad: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1z" fill="#d9301a"/><path d="m8.5 8.5 7 7m0-7-7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1z" fill="#a86400"/><path d="M12 6.8v6.4m0 3.6v.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  info: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1z" fill="#121314"/><path d="M12 11v6m0-9.6v.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
 };
 const MODES = {
   claim: { label: 'Claim to check', place: 'Type or paste a claim, such as “We cut water use by 40%”', go: 'Check claim' },
@@ -55,7 +55,7 @@ async function post(path, body) {
   if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'Something went wrong. Try again');
   return data;
 }
-function toast(t) { $('toast').textContent = t; setTimeout(() => $('toast').textContent = '', 2600); }
+let toasting; function toast(t) { $('toast').textContent = t; clearTimeout(toasting); toasting = setTimeout(() => $('toast').textContent = '', 2600); }
 async function copy(t, done = 'Copied') { try { await navigator.clipboard.writeText(t); toast(done); } catch { toast('Copying is blocked here. Select the text instead'); } }
 
 /* ---- layout ---- */
@@ -93,14 +93,14 @@ function drawInput() {
   const pill = (t, v, k) => `<button type="button" class="pill" data-${k}="${esc(v)}">${esc(t)}</button>`;
   const now = $('text').value;
   $('tries').innerHTML = mode === 'claim'
-    ? s ? 'Change the wording: ' + [s.headline, ...s.try].filter(h => h !== now).map(h => pill(h, h, 'run')).join('') : fresh ? 'See a finished example: ' + Object.entries(samples).map(([k, x]) => pill(x.button, 'sample-' + k, 'open')).join('') : ''
+    ? s ? `<details class="alt"><summary>Try another wording</summary>${[s.headline, ...s.try].filter(h => h !== now).map(h => pill(h, h, 'run')).join('')}</details>` : fresh ? 'See a finished example: ' + Object.entries(samples).map(([k, x]) => pill(x.button, 'sample-' + k, 'open')).join('') : ''
     : fresh || !now ? 'Try: ' + (mode === 'source' ? SOURCES.map(([t, v]) => pill(t, v, 'run')) : config.questions.map(q => pill(q, q, 'run'))).join('') : '';
   const use = usable(), text = ready();
   $('basis').innerHTML = mode !== 'claim' ? '' : text.length
     ? `<span>Checking against <b>${use.length} of ${p.sources.length} sources</b></span><button type="button" class="quiet" data-view="sources">Choose sources</button><button type="button" class="quiet" data-add>Add a source</button>`
     : `<div class="drop" id="drop"><b>What is the claim based on?</b><br>Add the reports, tables or records behind it. You can drop text or CSV files here.<div class="tools mid"><button type="button" class="btn" data-add>Paste text</button><button type="button" class="btn" data-pick>Choose files</button></div></div>`;
   $('hint').textContent = { claim: !use.length ? '' : altered() ? `${config.reader} will read your sources. We do not store them.` : 'Fictional example. The AI readings were saved earlier.', source: 'Pages are read by Firecrawl. Papers are looked up in Crossref and OpenAlex.', research: 'Searches published papers in OpenAlex or Crossref.' }[mode];
-  $('stages').innerHTML = mode === 'claim' && s?.editions.length ? `<div class="stages"><p>New records arrive as the deadline gets closer. Watch the answer change.</p><div class="steps">${s.editions.map((t, i) => `<button type="button" data-stage="${t}" aria-pressed="${t === p.stage}"><b>${t}</b>${['First draft', 'West’s log arrives', 'West corrects it'][i]}</button>`).join('')}</div></div>` : '';
+  $('stages').innerHTML = mode === 'claim' && s?.editions.length ? `<div class="stages"><p>Pick a time to see the answer change as records arrive.</p><div class="steps">${s.editions.map((t, i) => `<button type="button" data-stage="${t}" aria-pressed="${t === p.stage}"><b>${t}</b>${['First draft', 'West’s log arrives', 'West corrects it'][i]}</button>`).join('')}</div></div>` : '';
 }
 
 /* ---- sources view: one library, grouped by what each source turned out to be ---- */
@@ -171,6 +171,18 @@ function reopen(id) {
 
 /* ---- results ---- */
 const part = (title, html) => html ? `<section class="part"><h3>${title}</h3>${html}</section>` : '';
+// Mark the claim up the way an editor would: strike a wrong figure, circle an unproven one, underline a sound one.
+function proof(r) {
+  const t = r.headline, c = r.claim, one = r.range?.rows.length === 1 ? r.range.rows[0] : null, m = t.match(/\d+(?:\.\d+)?\s*(?:%|per ?cent)/i);
+  const cut = m && [esc(t.slice(0, m.index)), esc(m[0]), esc(t.slice(m.index + m[0].length))];
+  const real = one && one.low === one.high ? one.low : null, same = real !== null && (c.direction === 'down' ? real < 0 : real > 0);
+  let text = esc(t), note = '';
+  if (r.status === 'supported') text = `<q>${esc(t)}</q>`;
+  else if (r.status === 'contradicted' && cut && same) text = `${cut[0]}<span class="fix"><del>${cut[1]}</del><ins>${change(real).slice(1)}</ins></span>${cut[2]}`;
+  else if (r.status === 'contradicted') { text = cut ? `${cut[0]}<del>${cut[1]}</del>${cut[2]}` : `<del class="all">${esc(t)}</del>`; note = real !== null ? (real === 0 ? 'no change at all' : `it ${real < 0 ? 'fell' : 'rose'} ${change(real).slice(1)}`) : 'not what the records show'; }
+  else if (r.status === 'unknown') { text = cut ? `${cut[0]}<u>${cut[1]}</u>${cut[2]}` : esc(t); const who = [...new Set(r.request.map(x => x.text.split(',')[0]))]; note = who.length && who.length < 3 ? `ask for ${who.join(' and ')}’s readings` : 'who measured this?'; }
+  return `<h2 class="proof">${text}</h2>${note ? `<span class="pen">${esc(note)}</span>` : ''}`;
+}
 const more = (title, html) => html ? `<details class="more"><summary>${title}</summary><div>${html}</div></details>` : '';
 const verdict = (tone, label, text, extra = '') => `<section class="verdict is-${tone}">${ICON[tone]}<div><b>${esc(label)}</b><h2>${esc(text)}</h2>${extra}</div></section>`;
 const flags = list => `<ul class="flags">${list.map(f => `<li>${ICON[f.level]}<span>${esc(f.text)}</span></li>`).join('')}</ul>`;
@@ -181,7 +193,7 @@ function axis(r, c) {
   const bare = c.op === 'eq' || c.op === 'exact', mid = bare ? (c.direction === 'down' ? -1 : 1) * Number(c.percent) : null;
   return r.rows.map(x => {
     const a = at(x.low), b = at(x.high), from = bare ? at(mid) : at(r.claim[0]), width = bare ? 0 : at(r.claim[1]) - from, point = x.low === x.high;
-    return `${r.rows.length > 1 ? `<b>${esc(x.label)}</b>` : ''}<div class="axis" role="img" aria-label="Possible change: ${change(x.low)}${point ? '' : ' to ' + change(x.high)}. The claim needs ${bare ? change(mid) : change(r.claim[0]) + ' to ' + change(r.claim[1])}."><div class="base"></div><div class="aim" data-l="${from}" data-w="${width}"></div><div class="span ${x.high === null ? 'open-r' : ''}${point ? ' point' : ''}" data-l="${a}" data-w="${b - a}"></div><span class="tag2" data-l="${Math.max(8, Math.min(92, from + width / 2))}">The claim</span><span class="tick" data-l="${Math.max(5, Math.min(93, a))}">${change(x.low)}</span>${point ? '' : `<span class="tick" data-l="${Math.min(91, b)}">${change(x.high)}</span>`}</div>`;
+    return `${r.rows.length > 1 ? `<b>${esc(x.label)}</b>` : ''}<div class="axis" role="img" aria-label="Possible change: ${change(x.low)}${point ? '' : ' to ' + change(x.high)}. The claim needs ${bare ? change(mid) : change(r.claim[0]) + ' to ' + change(r.claim[1])}."><div class="base"></div><div class="aim" data-l="${from}" data-w="${width}"></div><div class="span ${x.high === null ? 'open-r' : ''}${point ? ' point' : ''}" data-l="${a}" data-w="${b - a}"></div><span class="tag2" data-l="${Math.max(14, Math.min(86, from + width / 2))}">The claim</span><span class="tick ${a < 12 ? 'from' : a > 88 || (!point && b - a < 24) ? 'upto' : ''}" data-l="${a}">${change(x.low)}</span>${point ? '' : `<span class="tick ${b > 88 ? 'upto' : b - a < 24 ? 'from' : ''}" data-l="${b}">${change(x.high)}</span>`}</div>`;
   }).join('');
 }
 function place() {
@@ -207,17 +219,15 @@ function drawClaim(r) {
   const label = { supported: 'Backed by the records', contradicted: 'The records say otherwise', unknown: 'Not proven yet', unclear: r.no_figures ? 'No figures to check against' : 'We need a clearer claim' }[r.status];
   const moved = r.trace.length && r.status !== 'supported';
   const why = r.no_figures ? r.why : r.status === 'unclear' ? 'This tool checks one change at a time, such as “East used 40% less water per metre”.' : r.why;
-  $('result').innerHTML = verdict(tone, label, why, r.status === 'unclear' ? `${r.no_figures ? '' : `<p>${esc(r.why)}</p>`}<div class="tools"><button type="button" class="btn" data-research>Look for published research instead</button></div>` : r.ask_complete ? `<p>Are ${esc(r.ask_complete.sites.join(' and '))} all of the ${esc(r.ask_complete.word)}?</p><div class="tools"><button type="button" class="btn main" data-complete>Yes, that is all of them</button><button type="button" class="btn" data-add>No, add another source</button></div>` : '') +
+  $('result').innerHTML = `<section class="verdict is-${tone}"><b>${esc(label)}</b>${proof(r)}<p class="why">${esc(why)}</p>${r.status === 'unclear' ? `${r.no_figures ? '' : `<p>${esc(r.why)}</p>`}<div class="tools"><button type="button" class="btn" data-research>Look for published research instead</button></div>` : r.ask_complete ? `<p>Are ${esc(r.ask_complete.sites.join(' and '))} all of the ${esc(r.ask_complete.word)}?</p><div class="tools"><button type="button" class="btn main" data-complete>Yes, that is all of them</button><button type="button" class="btn" data-add>No, add another source</button></div>` : ''}</section>` +
     (r.sentence ? `<section class="say"><h3>You can safely say</h3><p>${esc(r.sentence)}</p><button type="button" class="btn" data-copy="sentence">Copy</button></section>` : '') +
     shifted(r) +
     part('A figure was corrected', r.corrections?.length ? r.corrections.map(c => `<p>${esc(c.place)}, period ${c.period}: <s>${esc(c.old)}</s> is now <b>${esc(c.new)} ${esc(c.unit)}</b>. ${esc(c.by)} replaces ${esc(c.doc)}, however often the old figure is quoted.</p>`).join('') + (r.effect || []).map(e => `<p>${esc(e)}</p>`).join('') : '') +
     trail(r) +
-    (r.vouchers || []).map(v => part(`What the ${esc(v.title)} proves`, `<p>It adds no figures, so it does not change this result. In its own words:</p>${v.quotes.map(q => `<p class="quoted">“${esc(q)}”</p>`).join('')}`)).join('') +
     part(`What the ${esc(r.claim.percent)}% really measures`, moved ? `<p>${r.trace.map(t => esc(t.text)).join('. ')}. The claim uses that number for something else.</p>` : '') +
-    part('What could still be true', r.range?.rows.length ? `<p>${r.status === 'unknown' ? 'The blue band is every result the records allow. The claim needs the red line.' : 'Blue is what the records show. Red is what the claim says.'}</p>` + axis(r.range, r.claim) : '') +
     part('What would settle it', r.request.length ? (r.condition ? `<p>${esc(r.condition)}</p>` : '') + `<ul class="list">${r.request.map(x => `<li>${esc(x.text)}${x.known ? ` (so far: ${esc(x.known)})` : ''}</li>`).join('')}</ul>` : '') +
-    `<div>${more('Two ways it could turn out', r.worlds ? `<p class="hint">Invented examples that fit every record. They are not estimates.</p><div class="worlds">${[['true', 'The claim is true if'], ['false', 'The claim is false if']].map(([k, t]) => `<div><b>${t}</b><ul>${r.worlds[k].readings.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(r.worlds[k].result)}</p></div>`).join('')}</div>` : '')}${more('See the sums', r.working.map(w => `<pre>${esc(w.title)}\n${w.lines.map(esc).join('\n')}</pre>`).join(''))}${more('See every reading and its source', r.readings.length ? `<div class="scroll"><table><thead><tr><th>Where</th><th>Period</th><th>Reading</th><th>Source</th></tr></thead><tbody>${r.readings.map(x => `<tr class="${x.retired ? 'old' : ''}"><td>${esc(x.site)}</td><td>${x.period}</td><td class="n">${{ at_most: '≤ ', at_least: '≥ ' }[x.relation] || ''}${Number(x.value).toLocaleString('en-US')} ${esc(x.unit)}</td><td>${esc(r.lineage?.titles[x.doc] || x.doc)}${x.retired ? ` (replaced by ${esc(r.lineage?.titles[x.retired] || x.retired)})` : x.quote ? `: “${esc(x.quote)}”` : ''}</td></tr>`).join('')}</tbody></table></div>` : '')}${more('Check these by hand', r.notes.length ? `<ul class="list">${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '')}</div>` +
-    '<div class="tools"><button type="button" class="btn" data-copy="report">Copy full report</button><button type="button" class="btn" data-print>Print or save as PDF</button></div>';
+    `<div class="extra">${(r.vouchers || []).map(v => more(`What the ${esc(v.title)} proves`, `<p>It adds no figures, so it does not change this result. In its own words:</p>${v.quotes.map(q => `<p class="quoted">“${esc(q)}”</p>`).join('')}`)).join('')}${more(r.status === 'unknown' ? 'What could still be true' : 'The claim against the records', r.range?.rows.length ? `<p>${r.status === 'unknown' ? 'The blue band is every result the records allow. The claim needs the red line.' : 'Blue is what the records show. Red is what the claim says.'}</p>` + axis(r.range, r.claim) : '')}${more('Two ways it could turn out', r.worlds ? `<p class="hint">Invented examples that fit every record. They are not estimates.</p><div class="worlds">${[['true', 'The claim is true if'], ['false', 'The claim is false if']].map(([k, t]) => `<div><b>${t}</b><ul>${r.worlds[k].readings.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(r.worlds[k].result)}</p></div>`).join('')}</div>` : '')}${more('See the sums', r.working.map(w => `<pre>${esc(w.title)}\n${w.lines.map(esc).join('\n')}</pre>`).join(''))}${more('See every reading and its source', r.readings.length ? `<div class="scroll"><table><thead><tr><th>Where</th><th>Period</th><th>Reading</th><th>Source</th></tr></thead><tbody>${r.readings.map(x => `<tr class="${x.retired ? 'old' : ''}"><td>${esc(x.site)}</td><td>${x.period}</td><td class="n">${{ at_most: '≤ ', at_least: '≥ ' }[x.relation] || ''}${Number(x.value).toLocaleString('en-US')} ${esc(x.unit)}</td><td>${esc(r.lineage?.titles[x.doc] || x.doc)}${x.retired ? ` (replaced by ${esc(r.lineage?.titles[x.retired] || x.retired)})` : x.quote ? `: “${esc(x.quote)}”` : ''}</td></tr>`).join('')}</tbody></table></div>` : '')}${more('Check these by hand', r.notes.length ? `<ul class="list">${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '')}</div>` +
+    '<div class="tools"><button type="button" class="quiet" data-copy="report">Copy full report</button><button type="button" class="quiet" data-print>Print or save as PDF</button></div>';
   place();
 }
 function paperMeta(p) { return [p.authors.length ? esc(p.authors.slice(0, 3).join(', ')) + (p.authors.length > 3 ? ' and others' : '') : '', p.year, esc(p.venue), p.cited ? `cited ${p.cited.toLocaleString('en-US')} times` : ''].filter(Boolean).join(' · '); }
@@ -257,11 +267,12 @@ const render = (m, d) => ({ claim: drawClaim, source: drawSource, research: draw
 async function go() {
   let value = $('text').value.trim();
   if (mode !== 'source' && /^(https?:\/\/|www\.|(doi:)?\s*10\.\d{4,9}\/)\S+$/i.test(value)) setMode('source', value);
-  if (value.length < 3) { $('text').focus(); return toast(MODES[mode].label + ' is empty'); }
+  if (value.length < 3) { $('text').focus(); return toast({ claim: 'Type a claim first', source: 'Paste a link or DOI first', research: 'Type a question first' }[mode]); }
+  toast('');
   text[mode] = value;
   const list = usable();
   if (mode === 'claim' && !list.length) {
-    $('result').innerHTML = `<div class="note"><p><b>There is nothing to check this against yet.</b> Add the report or records behind it, or search published research.</p><div class="tools"><button type="button" class="btn main" data-add>Add a source</button><button type="button" class="btn" data-research>Search research for this</button></div></div>`; return;
+    $('result').innerHTML = `<div class="note"><p><b>There is nothing to check this against yet.</b> Add the report or records behind it, or search published research.</p><div class="tools"><button type="button" class="btn main" data-add>Add a source</button><button type="button" class="btn" data-research>Search research for this</button></div></div>`; $('result').scrollIntoView({ block: 'nearest' }); return;
   }
   if (mode === 'claim' && list.length > 20) return toast('Choose 20 sources or fewer');
   const mine = ++run, old = mode === 'claim' && last, now = mode;

@@ -90,7 +90,7 @@ function render(){
     (result.condition&&result.condition!==result.formula?'<p>Condition for this claim</p><code>'+esc(result.condition)+'</code>':'')+
     (edition===0&&overall&&data.east2>=data.east1?'<p>For combined use to fall, West must save more than '+fmt(data.east2-data.east1)+' L.</p>':'')+
     '<button class="link" data-group="records">Inspect source excerpts '+icon('arrow')+'</button>';
-  if(location.protocol!=='file:')$('records').insertAdjacentHTML('beforeend','<button class="item" id="extract">'+icon('spark')+' Read a public record with AI</button>');
+  if(location.protocol!=='file:')$('records').insertAdjacentHTML('beforeend','<button class="item" id="extract">'+'Read a public record with AI</button>');
   $('sourceInfo').textContent=date+' · Reconstructed from the fictional case. Excerpts are illustrative. '+(changed?'Edits do not change these originals.':'');
   $('library').innerHTML=sources.map(s=>'<article class="card">'+formatSource(s)+'</article>').join('');
   const inputSummary=Object.keys(titles).map(k=>titles[k]+': '+fmt(data[k])).join('\n');
