@@ -2,7 +2,7 @@
 
 # SourceRabbit
 
-**Check it before you share it.**
+**Evidence checker for numerical claims**
 
 An evidence engine for claims about numbers. Give it a claim and the documents behind it. It traces where the number came from, computes every result the records allow, tests how much each source matters, and tells you what you can safely say.
 
