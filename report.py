@@ -77,7 +77,8 @@ def build(headline, claim, resolved, things):
     unit = BASE.get(base, base) + (" CO2e" if base == "kg" and any("co2" in e["unit"].lower() for es in used.values() for e in es) else "")
     made = next((e["unit"] for c, es in used.items() if c[1] == "output" for e in es), things["product_unit"])
     org, site_word = things["organisation"], things["site_word"]
-    who = lambda s: f"{org} overall" if s == "all" else f"each {site_word}" if s == "each" else f"{s} {site_word}" if site_word.lower() not in s.lower() else s
+    partial = not resolved["complete"]  # without a full site list, a sum covers these records only, never the organisation
+    who = lambda s: (f"the {len(ev.sites)} {plural(site_word)} in these records" if partial and s == "all" else f"{org} overall") if s == "all" else f"each {site_word}" if s == "each" else f"{s} {site_word}" if site_word.lower() not in s.lower() else s
     what = lambda m: {"use": f"total {things['resource']}", "output": f"{things['product']} output", "ratio": f"{things['resource']} per {things['product_unit']}"}[m]
     units = lambda m: {"use": unit, "output": made, "ratio": f"{unit}/{things['product_unit']}"}[m]
 
@@ -150,11 +151,11 @@ def build(headline, claim, resolved, things):
     if claim["valid"]:
         out["working"] = [dict(title=f"{who(m['scope'])}, {what(m['metric'])}", lines=working(m)) for m in {(m["scope"], m["metric"]): m for m in known + traced}.values()]
         chosen = {(m["scope"], m["metric"]): m for m in (facts if result["status"] != "unknown" else known) + traced}.values()
-        text = ". ".join(say(m).replace(": ", "'s ", 1) if not m["scope"] == "all" else f"Across {'both' if len(ev.sites) == 2 else 'all ' + str(len(ev.sites))} {plural(site_word)}, {say(m).split(': ', 1)[1]}" for m in list(chosen)[:3])
+        text = ". ".join(say(m).replace(": ", "'s ", 1) if not m["scope"] == "all" else f"Across {'the ' + str(len(ev.sites)) + ' ' + plural(site_word) + ' in these records' if partial else ('both' if len(ev.sites) == 2 else 'all ' + str(len(ev.sites))) + ' ' + plural(site_word)}, {say(m).split(': ', 1)[1]}" for m in list(chosen)[:3])
         if result["status"] == "contradicted" and not facts and out.get("range", {}).get("rows"):
             text = (text + ". " if text else "") + out["why"].split("limits, ")[-1].rstrip(".")
         if result["status"] == "unknown":
-            text = (text + ". " if text else "") + f"Whether {what(claim['metric'])} changed as claimed for {who(claim['scope'])} is not yet known"
+            text = (text + ". " if text else "") + f"Whether {what(claim['metric'])} changed as claimed for {org + ' overall' if claim['scope'] == 'all' else who(claim['scope'])} is not yet known"
         out["sentence"] = re.sub(r"(^|\. )([a-z])", lambda m: m[1] + m[2].upper(), text) + "." if text else ""
     if claim["valid"] and resolved.get("records"):
         out["lineage"] = lineage(resolved["records"], resolved.get("titles", {}))

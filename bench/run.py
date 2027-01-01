@@ -81,13 +81,13 @@ def pot(c, k, model):
         return "invalid"
 
 
-def prepare(c, model):
+def prepare(c, model, headline=""):
     docs = [dict(id=d["id"], title=d["role"].split(" (")[0], text=d["text"]) for d in c["docs"]]
-    return pipeline.resolve([pipeline.read_document(d, model, CACHE) for d in docs])
+    return pipeline.resolve(pipeline.on_topic(headline, [pipeline.read_document(d, model, CACHE) for d in docs])[0])
 
 
 def ours(c, k, model):
-    r = prepare(c, model)
+    r = prepare(c, model, k["headline"])
     claim = pipeline.read_claim(k["headline"], r["sites"], model, CACHE)
     k["_claim"] = claim
     return pipeline.verify(claim, r)["status"]

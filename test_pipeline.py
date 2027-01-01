@@ -32,6 +32,27 @@ def record(id, role="measurement", readings=(), replaces=(), sites=(), text=""):
 
 
 class Kernel(unittest.TestCase):
+    def test_another_resource_cannot_support_the_headline(self):
+        diesel = [record(f"D{i}", readings=[(s, "use", p, v, "litres", "exact") for p, v in ((1, "100"), (2, "80"))], sites=("East", "West")) for i, s in enumerate(("East", "West"))]
+        for d in diesel:
+            d["readings"] = [{**x, "what": "diesel"} for x in d["readings"]]
+        kept, notes = pipeline.on_topic("Riverloom cut water use", diesel)
+        self.assertEqual([r["readings"] for r in kept], [[], []]); self.assertEqual(len(notes), 2)
+        self.assertEqual(pipeline.on_topic("Riverloom cut diesel use", diesel)[0], diesel)
+        self.assertEqual(pipeline.on_topic("Riverloom cut energy use", diesel)[0], diesel)
+        self.assertEqual(pipeline.on_topic("Riverloom did better", diesel)[0], diesel)
+
+    def test_table_cells_do_not_join_into_a_new_number(self):
+        self.assertNotIn("100200", pipeline.numbers_in("site,p1,p2\nEast,100,200"))
+        self.assertIn("100", pipeline.numbers_in("site,p1,p2\nEast,100,200"))
+        self.assertIn("100200", pipeline.numbers_in("East used 100,200 litres, West used 5."))
+
+    def test_partial_site_list_never_speaks_for_the_organisation(self):
+        reading = lambda s, a, b: [(s, "use", p, v, "litres", "exact") for p, v in ((1, a), (2, b))]
+        found = {**pipeline.resolve([record("D1", readings=reading("East", "100", "80")), record("D2", readings=reading("West", "100", "90"))]), "records": [], "titles": {}}
+        out = report.build("Riverloom cut water use", claim(op="direction", percent=None), found, {**report.DEFAULT, "organisation": "Riverloom", "resource": "water", "site_word": "mill"})
+        self.assertEqual(out["status"], "unknown"); self.assertIn("2 mills in these records", out["sentence"]); self.assertNotIn("both mills", out["sentence"])
+
     def test_ps03_deadlines(self):
         for west, want in [(None, "unknown"), ((15000, 10000), "contradicted"), ((15000, 13000), "contradicted")]:
             self.assertEqual(decide(claim(), mills(west))["status"], want)

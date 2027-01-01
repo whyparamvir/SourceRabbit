@@ -12,7 +12,7 @@ An evidence engine for claims about numbers. Give it a claim and the documents b
 
 </div>
 
-Built for **HackOrbit 2027, problem 03: Five sources, one claim**. The brief's mill story is one built-in example. The engine works on any claim that a quantity rose, fell or held steady between two periods, and was tested on ten industries. Every company in the samples is fictional.
+Built for **HackOrbit 2027, problem 03: Five sources, one claim**. The brief's mill story is one built-in example. The engine handles claims that one quantity rose, fell or held steady between two periods, and was tested on ten industries. Every company in the samples is fictional.
 
 > [!IMPORTANT]
 > **Checking your own documents currently needs your own AI key.** The live app reads documents with Mistral, but our benchmark runs used up this month's Mistral allowance. Until that credit is refilled, or resets on 4 January 2027, choose **Use your own AI key** in the sidebar ([how it works and how your key is protected](#use-your-own-ai)). The built-in examples, paper search and source checks work without a key.
@@ -137,7 +137,7 @@ flowchart TD
 - it fails across the whole range: **the records say otherwise**
 - it holds in some cases only: **not proven yet**
 
-**4. Explain.** The sentence, threshold and sums are filled in from computed figures. AI supplies only the nouns, such as "water" and "mill", and they must appear in the documents. It has no say in the verdict.
+**4. Explain.** The sentence, threshold and sums are filled in from computed figures. AI supplies only the nouns, such as "water" and "mill", and they must appear in the documents. It does not choose the verdict, though a misread place, period or document type can still change it, which is why every reading is shown with its source.
 
 **5. Stress test.** Code removes each source in turn and decides again. This separates the documents an answer rests on from those that only make it look better supported. It costs nothing extra, because the documents have already been read.
 
@@ -154,7 +154,7 @@ In this example, 6 documents say 40%. Counting them would approve the headline. 
 
 - **East, per metre:** 5,000 ÷ 100 = 50, then 6,000 ÷ 200 = 30. That is **40% less**, and it is where the headline's number came from.
 - **East, total:** 5,000 to 6,000. That is **20% more**.
-- **Both mills at 08:50:** West could be anything, so the total could have fallen 40% or risen. *Not proven yet.* It falls only if West saved more than 1,000 L.
+- **Both mills at 08:50:** West could be anything, so the total could have fallen 40% or risen. *Not proven yet.* It falls at all only if West saved more than 1,000 L. It falls by exactly 40% only if West's second reading is 0.6 × its first − 3,000 L.
 - **Both mills at 08:56:** 20,000 to 16,000. **20% less**, not 40%.
 - **Both mills at 08:59:** 20,000 to 19,000. **5% less.**
 
@@ -189,7 +189,7 @@ Run on 1 January 2027. Accuracy in percent. Full detail is in [BENCHMARKS.md](BE
 | **SourceRabbit** | Mistral Small | 768 answered of 846 | **98.0** (95% interval 97.0 to 99.0) | **0** |
 | Step-by-step reasoning | Claude Haiku 5.5 | 167 | **98.8** | 0 |
 | Model writes a program | Claude Haiku 5.5 | 167 | 98.2 | 0 |
-| **SourceRabbit** | Claude Haiku 5.5 | 167 | 92.2 | 0 |
+| **SourceRabbit** | Claude Haiku 5.5 | 167 | 92.2 live, 91.0 replayed | 0 |
 
 Counting the 78 unanswered headlines as wrong gives 89.0%. They went unanswered because our API allowance ran out.
 
@@ -213,7 +213,7 @@ Counting the 78 unanswered headlines as wrong gives 89.0%. They went unanswered 
 
 ### How to read these honestly
 
-- **We lose one comparison.** With Claude Haiku 5.5, plain step-by-step reasoning beat us, 98.8 to 92.2 (p = 0.003). Many of our misses came from misreading one unit, server-hours. What SourceRabbit adds there is a trail you can check.
+- **We lose one comparison.** With Claude Haiku 5.5, plain step-by-step reasoning beat us, 98.8 to 92.2 (p = 0.003). The saved predictions in `bench/results` score 91.0 (p = 0.001), because some documents were read twice. Both figures favour reasoning. Many of our misses came from misreading one unit, server-hours. What SourceRabbit adds there is a trail you can check.
 - **The large lead is on data we tuned on**, with a smaller model.
 - **On TSVer, most of our gain comes from a newer model.** Against the authors' own method on the same model, the difference is not statistically significant (p = 0.36).
 - TSVer claims are too varied for the exact decision code, so that result tests a related pipeline in `bench/tsver.py`, not the app's verdict step.
@@ -298,6 +298,8 @@ python bench/stats.py                              # recompute intervals and p-v
 ## Credits and references
 
 **Problem.** The Riverloom scenario and its figures come from the HackOrbit 2027 problem 03 brief.
+
+**How it was made.** Our brainstorm, technical decisions and the mistakes we fixed are in [DECISIONS.md](DECISIONS.md).
 
 **AI assistance.** The code, interface, sample documents and tests were made for this project with AI coding assistants (OpenAI Codex, Google Gemini and Anthropic Claude) under the team's direction. GLM-5.4 wrote the synthetic test documents. Mistral Small is the live app's shared reader, and visitors can connect another model with their own key.
 

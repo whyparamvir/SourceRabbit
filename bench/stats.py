@@ -32,9 +32,10 @@ def main():
         for r in d["rows"]: pattern[r["pattern"]].append(r["pred"] == r["gold"])
         out["quietshift"].append(dict(method=d["method"], model=d["model"], ci=interval(groups.values()), **{**score(d["rows"]), "errors": sum(r["pred"].startswith("error") for r in d["rows"])}, patterns={k: round(100 * sum(v) / len(v), 1) for k, v in pattern.items()}))
     for (m, model), rr in rows.items():
-        mine = rows.get(("ours", "mistral-small-2603"))
-        if mine and m != "ours":
-            t = mcnemar([r["pred"] == r["gold"] for r in mine], [r["pred"] == r["gold"] for r in rr])
+        mine = {(r["case"], r["headline"]): r for r in rows.get(("ours", model), []) if not r["pred"].startswith("error")}
+        pairs = [(mine[r["case"], r["headline"]], r) for r in rr if (r["case"], r["headline"]) in mine and not r["pred"].startswith("error")]
+        if pairs and m != "ours":  # same model, same headline, both answered
+            t = {"n": len(pairs), **mcnemar([a["pred"] == a["gold"] for a, _ in pairs], [b["pred"] == b["gold"] for _, b in pairs])}
             next(x for x in out["quietshift"] if (x["method"], x["model"]) == (m, model))["vs_ours"] = t
     norm = lambda v: next((l for l in LABELS if str(v).strip().strip("*[]").strip().lower()[:8] == l.lower()[:8]), "Error")
     hits = {}

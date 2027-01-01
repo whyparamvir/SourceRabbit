@@ -321,7 +321,9 @@ def _investigate(packet, live=None):
     stored = lambda d: DEMO_CACHE if (d["id"], d["title"], d["text"]) in fictional else None
     with ThreadPoolExecutor(8) as pool:
         records = list(pool.map(lambda d: pipeline.read_document(d, MODEL if stored(d) else live, stored(d)), docs))
-    resolved = {**pipeline.resolve(records), "records": records, "titles": {d["id"]: d["title"] for d in docs}}
+    records, aside = pipeline.on_topic(packet.headline, records)
+    found = pipeline.resolve(records)
+    resolved = {**found, "notes": [*aside, *found["notes"]], "records": records, "titles": {d["id"]: d["title"] for d in docs}}
     if packet.complete and not resolved["complete"] and not any(r["sites"] for r in records):
         resolved.update(complete=True, confirmed=True)
     ours = all(stored(d) for d in docs)

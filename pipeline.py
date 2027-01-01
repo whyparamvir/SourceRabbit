@@ -56,7 +56,10 @@ def unit_of(text):
 
 def numbers_in(text):
     """Figures as written. "1,200" is one number, but cells in a comma-separated table are separate ones."""
-    found = {_plain(n).strip(".") for n in NUMBER.findall(text)} | {n.replace(",", "") for n in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d,])|(?<![\d,.])\d+(?:\.\d+)?(?![\d,]*,\d{3}(?!\d))", text)}
+    # A label followed only by numbers is a table row, so "East,100,200" must not also offer 100200.
+    row = re.compile(r"[^\d,\n]+(?:,\"?\d+(?:\.\d+)?\"?){2,},?\s*")
+    prose = "\n".join("" if row.fullmatch(line) else line for line in text.splitlines())
+    found = {_plain(n).strip(".") for n in NUMBER.findall(prose)} | {n.replace(",", "") for n in re.findall(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\d,])|(?<![\d,.])\d+(?:\.\d+)?(?![\d,]*,\d{3}(?!\d))", prose)}
     for line in text.splitlines():
         cells = [c.strip().strip('"') for c in line.split(",")]
         if len(cells) > 2 and not re.search(r"\d", cells[0]):  # a label, then values
@@ -116,6 +119,32 @@ def read_document(doc, model, cache=None):
         except (ValueError, KeyError, TypeError, AttributeError) as error:
             problem = f"\n\nYour previous answer was rejected: {str(error)[:160]}. Copy figures exactly as written."
     return dict(id=doc["id"], role="other", sites=[], replaces=[], cites=[], readings=[], failed=True)
+
+
+TOPICS = {"water": r"water", "fuel": r"diesel|petrol|gasoline|kerosene|fuel", "power": r"electric\w*|power", "gas": r"(?:natural )?gas", "heat": r"steam|heat", "carbon": r"co2e?|carbon|emissions?|greenhouse", "waste": r"waste|landfill|rubbish"}
+BROAD = {"fuel", "power", "gas", "heat"}
+
+
+def topics(text):
+    found = {t for t, words in TOPICS.items() if re.search(rf"\b(?:{words})\b", str(text), re.I)}
+    if "carbon" in found:  # "greenhouse gas" and "diesel emissions" are about emissions
+        found -= BROAD
+    return found | (BROAD if re.search(r"\benergy\b", str(text), re.I) else set())
+
+
+def on_topic(headline, records):
+    """Set aside readings of another resource: diesel in litres says nothing about water in litres.
+    Only a clear clash counts. If either side does not name its resource, the reading stays."""
+    asked, notes, kept = topics(headline), [], []
+    for r in records:
+        def clash(x):
+            named = topics(f"{x.get('what', '')} {x.get('unit', '')}")
+            return x["kind"] == "use" and bool(asked) and bool(named) and not asked & named
+        off = [x for x in r["readings"] if clash(x)]
+        if off:
+            notes.append(f"{r['id']} measures {off[0].get('what') or 'something else'}, which the headline is not about. Those readings were set aside.")
+        kept.append({**r, "readings": [x for x in r["readings"] if not clash(x)]} if off else r)
+    return kept, notes
 
 
 def match_site(name, sites):
